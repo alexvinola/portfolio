@@ -14,16 +14,16 @@ export const experience: ExperienceItem[] = [
     current: true,
     description: [
       {
-        es: 'Desarrollo soluciones de software con Java, Spring Boot, Angular y Python. Actualmente colaboro con el Digital Hub de Ferrovial en el desarrollo de productos digitales, donde participo en el diseño técnico, las decisiones de arquitectura y su implementación.',
-        en: 'I build software with Java, Spring Boot, Angular and Python. I currently work with Ferrovial’s Digital Hub on digital products, contributing to their technical design, architecture and implementation.',
+        es: 'Trabajo en arquitectura de software, diseño técnico e implementación con Java, Spring Boot, Angular y Python. Actualmente colaboro con el Digital Hub de Ferrovial, donde participo en las decisiones de arquitectura y en el desarrollo de productos digitales con prácticas de ingeniería que integran la IA desde el diseño.',
+        en: 'I work on software architecture, technical design and implementation using Java, Spring Boot, Angular and Python. I currently collaborate with Ferrovial’s Digital Hub, contributing to architectural decisions and the development of digital products through AI-native engineering practices.',
       },
       {
-        es: 'Diseño y desarrollo agentes de IA con tool calling y MCP. Defino pruebas, métricas y líneas base para comparar su comportamiento entre versiones, y experimento con MLflow para analizar sus ejecuciones.',
-        en: 'I design and build AI agents using tool calling and MCP. I define tests, metrics and baselines to compare agent behavior across versions, and experiment with MLflow to analyze individual runs.',
+        es: 'Diseño y desarrollo sistemas de agentes de IA con tool calling y Model Context Protocol (MCP). Defino marcos de evaluación, métricas y líneas base para comparar el comportamiento de los agentes entre versiones. Utilizo MLflow para experimentar y observar sus ejecuciones.',
+        en: 'I design and build agentic AI systems using tool calling and Model Context Protocol (MCP), defining evaluation frameworks, metrics and baselines to assess agent behavior across versions, with MLflow for experimentation and observability.',
       },
       {
-        es: 'Trabajo con agentes de código y desarrollo guiado por especificaciones. En hiberus colaboro en iniciativas internas para explorar cómo incorporar la IA al ciclo de desarrollo de software.',
-        en: 'I work with coding agents and use spec-driven development. At hiberus, I contribute to internal initiatives exploring how AI can fit into the software development lifecycle.',
+        es: 'Trabajo con agentes autónomos de código y desarrollo guiado por especificaciones (SDD). Además de los proyectos de cliente, participo en iniciativas internas de IA en hiberus. Investigo y evalúo flujos de trabajo con agentes, técnicas de gestión de contexto, herramientas de ingeniería y metodologías para integrar la IA en el ciclo de desarrollo de software (SDLC).',
+        en: 'I work with autonomous coding agents and Spec-Driven Development (SDD). Alongside client projects, I contribute to internal AI initiatives at hiberus, researching and evaluating agentic workflows, context management, engineering tools and methodologies for integrating AI into the software development lifecycle (SDLC).',
       },
       {
         es: 'Clientes: Cruz Roja y Ferrovial.',
