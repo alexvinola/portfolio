@@ -1,12 +1,12 @@
 import { ExperienceItem } from '../models/experience.model';
 
 export const experience: ExperienceItem[] = [
-    {
+  {
     company: {
-      es: 'Hiberus · Zaragoza, España',
-      en: 'Hiberus · Zaragoza, Spain',
+      es: 'hiberus · Zaragoza, España',
+      en: 'hiberus · Zaragoza, Spain',
     },
-    role: 'Senior Software Engineer — GenAI',
+    role: 'Senior Software Engineer — AI Engineering & Architecture',
     period: {
       es: 'Jul 2026 — Actualidad',
       en: 'Jul 2026 — Present',
@@ -14,20 +14,20 @@ export const experience: ExperienceItem[] = [
     current: true,
     description: [
       {
-        es: 'Diseño y desarrollo de agentes de IA con tool calling, MCP y arquitecturas agénticas, en Python y Java.',
-        en: 'Design and development of AI agents using tool calling, MCP and agentic architectures, in Python and Java.',
+        es: 'Desarrollo soluciones de software con Java, Spring Boot, Angular y Python. Actualmente colaboro con el Digital Hub de Ferrovial en el desarrollo de productos digitales, donde participo en el diseño técnico, las decisiones de arquitectura y su implementación.',
+        en: 'I build software with Java, Spring Boot, Angular and Python. I currently work with Ferrovial’s Digital Hub on digital products, contributing to their technical design, architecture and implementation.',
       },
       {
-        es: 'Evaluación y observabilidad de agentes: defino baselines, evals y métricas de rendimiento y experimento con MLflow.',
-        en: 'Agent evaluation and observability: I define baselines, evals and performance metrics and run experiments with MLflow.',
+        es: 'Diseño y desarrollo agentes de IA con tool calling y MCP. Defino pruebas, métricas y líneas base para comparar su comportamiento entre versiones, y experimento con MLflow para analizar sus ejecuciones.',
+        en: 'I design and build AI agents using tool calling and MCP. I define tests, metrics and baselines to compare agent behavior across versions, and experiment with MLflow to analyze individual runs.',
       },
       {
-        es: 'Participo en la arquitectura y el diseño técnico de aplicaciones Java (Spring Boot) y Angular desde su fase inicial, con arquitectura hexagonal.',
-        en: 'I take part in the architecture and technical design of Java (Spring Boot) and Angular applications from their initial phase, using hexagonal architecture.',
+        es: 'Trabajo con agentes de código y desarrollo guiado por especificaciones. En hiberus colaboro en iniciativas internas para explorar cómo incorporar la IA al ciclo de desarrollo de software.',
+        en: 'I work with coding agents and use spec-driven development. At hiberus, I contribute to internal initiatives exploring how AI can fit into the software development lifecycle.',
       },
       {
-        es: 'Impulso iniciativas internas de desarrollo asistido por IA: evalúo herramientas e integro agentes en desarrollo, testing, análisis de código y documentación técnica.',
-        en: 'I drive internal AI-assisted development initiatives: evaluating tools and integrating agents into development, testing, code analysis and technical documentation.',
+        es: 'Clientes: Cruz Roja y Ferrovial.',
+        en: 'Clients: Cruz Roja and Ferrovial.',
       },
     ],
     technologies: [

@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ProjectDetail } from './project-detail';
 import { projects } from '../../../core/data/projects.data';
+import { resolveLocalized } from '../../../core/models/localized.model';
 import { I18nService } from '../../../core/services/i18n.service';
 
 // jsdom does not implement the native dialog methods. Actual focus trapping and
@@ -38,7 +39,9 @@ describe('ProjectDetail', () => {
     await fixture.whenStable();
     const root: HTMLElement = fixture.nativeElement;
     expect(root.querySelector('h2')!.textContent).toBe('Harmonia');
-    expect(root.textContent).toContain('Funcional · En evolución');
+    const expectedStatus = resolveLocalized(harmonia.status, 'es');
+    expect(expectedStatus).toBeTruthy();
+    expect(root.querySelector('.status')?.textContent).toBe(expectedStatus);
     expect(root.querySelector('a')).toBeNull();
     expect(root.querySelector('app-project-gallery')).toBeNull();
     expect(document.body.style.overflow).toBe('hidden');
