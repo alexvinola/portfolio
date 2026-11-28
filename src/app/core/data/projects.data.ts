@@ -3,38 +3,33 @@ import { harmoniaGallery } from './harmonia.gallery';
 
 export const projects: ProjectItem[] = [
   {
-    name: 'Stemma CLI',
-    summary: {
-      es: 'Escribe el contexto de tu repositorio una vez y compílalo al formato nativo de cada agente de código. Un compilador determinista, local y sin dependencias, con artefactos verificados en CI.',
-      en: 'Write your repository context once and compile it into each coding agent’s native format. A deterministic, local compiler with zero dependencies and CI-verified artifacts.',
-    },
+    name: 'PULSAR',
     tagline: {
-      es: 'Un contexto. Todos los agentes de código.',
-      en: 'One context. Every coding agent.',
+      es: 'Primer premio · NASA Space Apps Challenge de Zaragoza',
+      en: 'First prize · NASA Space Apps Challenge in Zaragoza',
+    },
+    summary: {
+      es: 'Desarrollamos un prototipo para que un astronauta pueda comprobar su nivel de fatiga sin conexión. Utiliza la cámara del portátil y una prueba de tiempo de reacción.',
+      en: 'We built a prototype that lets astronauts check their fatigue levels offline using a laptop camera and a reaction time test.',
     },
     description: {
-      es: 'Compilador determinista y local-first para el contexto de los agentes de código. Escribes la guía del repositorio una sola vez en un proyecto canónico y Stemma la compila al formato nativo de cada agente, así que CLAUDE.md, .github/copilot-instructions.md, AGENTS.md o .kiro/steering/ dejan de ser copias que divergen y pasan a ser artefactos generados y verificados en CI. No es una herramienta de IA: no hay modelo de lenguaje, ni llamadas de red, ni telemetría; cada decisión sale de una gramática explícita.',
-      en: 'A deterministic, local-first compiler for coding-agent context. You write your repository guidance once in a canonical project and Stemma compiles it into every agent\'s native format, so CLAUDE.md, .github/copilot-instructions.md, AGENTS.md or .kiro/steering/ stop being copies that drift and become build artifacts, generated and verified in CI. It is not an AI tool: no language model, no network calls, no telemetry — every decision comes from an explicit grammar.',
+      es: 'La cámara registra señales como los bostezos y el panel incluye una prueba de tiempo de reacción. Un clasificador estima la fatiga, un motor de reglas selecciona una recomendación y Gemma la explica en lenguaje natural. Todo se procesa en el portátil.',
+      en: 'The camera tracks signs such as yawning, and the dashboard includes a reaction time test. A classifier estimates fatigue, a rules engine picks a recommendation, and Gemma explains it in plain language. All processing runs on the laptop.',
     },
-    technologies: ['Go', 'CLI', 'Compiler', 'AI Agents', 'CI/CD'],
-    category: 'tooling',
-    highlights: [
-      {
-        es: 'Determinista y explicable: mismo input, mismos bytes, y cada entidad recibe un resultado trazable por target (exact, adapted, lossy, blocked o skipped)',
-        en: 'Deterministic and explainable: same input, same bytes, and every entity gets one traceable outcome per target (exact, adapted, lossy, blocked or skipped)',
-      },
-      {
-        es: 'Importa y exporta GitHub Copilot, Claude Code, Codex (AGENTS.md) y Kiro, con una matriz de compatibilidad trazada a la documentación oficial de cada proveedor',
-        en: 'Imports and exports GitHub Copilot, Claude Code, Codex (AGENTS.md) and Kiro, with a capability matrix traced to each provider\'s official documentation',
-      },
-      {
-        es: '~12.000 líneas de Go sin dependencias, ~230 tests, fixtures golden por proveedor, fuzzing y CI multiplataforma en Linux, macOS y Windows',
-        en: '~12,000 lines of Go with zero dependencies, ~230 tests, golden fixtures per provider, fuzz targets and cross-platform CI on Linux, macOS and Windows',
-      },
-    ],
+    authorship: {
+      es: 'Equipo 112 Pulsar · Alejandro Giménez Garulo, Samir Ahmimoud y Alejandro Viñola Robles',
+      en: 'Team 112 Pulsar · Alejandro Giménez Garulo, Samir Ahmimoud and Alejandro Viñola Robles',
+    },
+    status: {
+      es: 'Seleccionado para la fase internacional',
+      en: 'Selected for the international round',
+    },
+    technologies: ['Python', 'FastAPI', 'Next.js', 'MediaPipe', 'Gemma'],
+    category: 'ai',
     links: {
-      github: 'https://github.com/alexvinola/stemma-cli',
-      demo: 'https://stemmacli.alexvinola.com',
+      github: 'https://github.com/alexvinola/nasa-hackathon',
+      demo: 'https://pulsar-challenge.duckdns.org/',
+      article: 'https://es.linkedin.com/posts/nasa-space-apps-zaragoza_hackathon-zaragoza-spaceapps-activity-7530525580472127488-CdAy',
     },
     featured: true,
     year: '2026',
@@ -121,6 +116,43 @@ export const projects: ProjectItem[] = [
     year: '2026',
   },
   {
+    name: 'Stemma CLI',
+    summary: {
+      es: 'Escribe el contexto de tu repositorio una vez y compílalo al formato nativo de cada agente de código. Un compilador determinista, local y sin dependencias, con artefactos verificados en CI.',
+      en: 'Write your repository context once and compile it into each coding agent’s native format. A deterministic, local compiler with zero dependencies and CI-verified artifacts.',
+    },
+    tagline: {
+      es: 'Un contexto. Todos los agentes de código.',
+      en: 'One context. Every coding agent.',
+    },
+    description: {
+      es: 'Compilador determinista y local-first para el contexto de los agentes de código. Escribes la guía del repositorio una sola vez en un proyecto canónico y Stemma la compila al formato nativo de cada agente, así que CLAUDE.md, .github/copilot-instructions.md, AGENTS.md o .kiro/steering/ dejan de ser copias que divergen y pasan a ser artefactos generados y verificados en CI. No es una herramienta de IA: no hay modelo de lenguaje, ni llamadas de red, ni telemetría; cada decisión sale de una gramática explícita.',
+      en: 'A deterministic, local-first compiler for coding-agent context. You write your repository guidance once in a canonical project and Stemma compiles it into every agent\'s native format, so CLAUDE.md, .github/copilot-instructions.md, AGENTS.md or .kiro/steering/ stop being copies that drift and become build artifacts, generated and verified in CI. It is not an AI tool: no language model, no network calls, no telemetry — every decision comes from an explicit grammar.',
+    },
+    technologies: ['Go', 'CLI', 'Compiler', 'AI Agents', 'CI/CD'],
+    category: 'tooling',
+    highlights: [
+      {
+        es: 'Determinista y explicable: mismo input, mismos bytes, y cada entidad recibe un resultado trazable por target (exact, adapted, lossy, blocked o skipped)',
+        en: 'Deterministic and explainable: same input, same bytes, and every entity gets one traceable outcome per target (exact, adapted, lossy, blocked or skipped)',
+      },
+      {
+        es: 'Importa y exporta GitHub Copilot, Claude Code, Codex (AGENTS.md) y Kiro, con una matriz de compatibilidad trazada a la documentación oficial de cada proveedor',
+        en: 'Imports and exports GitHub Copilot, Claude Code, Codex (AGENTS.md) and Kiro, with a capability matrix traced to each provider\'s official documentation',
+      },
+      {
+        es: '~12.000 líneas de Go sin dependencias, ~230 tests, fixtures golden por proveedor, fuzzing y CI multiplataforma en Linux, macOS y Windows',
+        en: '~12,000 lines of Go with zero dependencies, ~230 tests, golden fixtures per provider, fuzz targets and cross-platform CI on Linux, macOS and Windows',
+      },
+    ],
+    links: {
+      github: 'https://github.com/alexvinola/stemma-cli',
+      demo: 'https://stemmacli.alexvinola.com',
+    },
+    featured: true,
+    year: '2026',
+  },
+  {
     name: 'AI Playground',
     tagline: {
       es: 'Experimentos rápidos con modelos generativos',
@@ -133,36 +165,6 @@ export const projects: ProjectItem[] = [
     technologies: ['Python', 'Jupyter', 'LLMs', 'Embeddings', 'RAG', 'Hugging Face', 'Transformers', 'Finetuning'],
     category: 'ai',
     links: { github: 'https://github.com/alexvinola/AI_Playground' },
-    featured: true,
-    year: '2026',
-  },
-  {
-    name: 'AI Workflows',
-    tagline: {
-      es: 'Workflows reutilizables sobre LLMs',
-      en: 'Reusable workflows on top of LLMs',
-    },
-    description: {
-      es: 'Colección de notebooks y experimentos centrados en orquestación de agentes, evaluación de modelos y automatización de tareas con LLMs. Es el laboratorio donde pruebo arquitecturas, prompts y métricas para llevar la IA al desarrollo de software de forma fiable.',
-      en: 'A collection of notebooks and experiments focused on agent orchestration, model evaluation and task automation with LLMs. The lab where I test architectures, prompts and metrics to bring AI into software development reliably.',
-    },
-    technologies: ['Python', 'Jupyter', 'LLMs', 'Hugging Face', 'Transformers', 'AI Agents'],
-    category: 'ai',
-    highlights: [
-      {
-        es: 'Orquestación de agentes y workflows multi-paso',
-        en: 'Agent orchestration and multi-step workflows',
-      },
-      {
-        es: 'Frameworks de evaluación para medir calidad y fiabilidad',
-        en: 'Evaluation frameworks to measure quality and reliability',
-      },
-      {
-        es: 'Prompt engineering aplicado a casos reales',
-        en: 'Prompt engineering applied to real-world cases',
-      },
-    ],
-    links: { github: 'https://github.com/alexvinola/AI_Workflows' },
     featured: true,
     year: '2026',
   },
