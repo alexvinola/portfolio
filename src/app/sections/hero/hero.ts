@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { personal } from '../../core/data/personal.data';
 import { LocalizedPipe } from '../../core/pipes/localized.pipe';
 import { TranslatePipe } from '../../core/pipes/translate.pipe';
+import { I18nService } from '../../core/services/i18n.service';
 import { TypedText } from '../../shared/ui/typed-text/typed-text';
 
 @Component({
@@ -10,7 +11,20 @@ import { TypedText } from '../../shared/ui/typed-text/typed-text';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section id="hero" class="masthead" aria-labelledby="profile-name">
-      <p class="meta-label masthead-location">{{ profile.location | loc }}</p>
+      <!-- Keep both locale variants in the prerendered HTML. -->
+      @for (lang of i18n.supported; track lang) {
+        <p
+          class="meta-label masthead-location flex flex-wrap gap-x-5 gap-y-1 overflow-hidden"
+          [attr.lang]="lang"
+          [hidden]="i18n.lang() !== lang"
+        >
+          <span>{{ profile.location[lang] }}</span>&ngsp;
+          <span class="relative">
+            <span class="absolute -start-3" aria-hidden="true">·</span>&ngsp;
+            {{ profile.relocation.label[lang] }}
+          </span>
+        </p>
+      }
       <h1 id="profile-name">
         {{ profile.givenName }} <span>{{ profile.familyName }}</span>
       </h1>
@@ -38,5 +52,6 @@ import { TypedText } from '../../shared/ui/typed-text/typed-text';
   `,
 })
 export class Hero {
+  protected readonly i18n = inject(I18nService);
   protected readonly profile = personal;
 }
