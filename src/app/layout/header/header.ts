@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, afterNextRender, inject, signal } from '@angular/core';
 import { personal } from '../../core/data/personal.data';
 import { TranslatePipe } from '../../core/pipes/translate.pipe';
 import { I18nService } from '../../core/services/i18n.service';
@@ -26,6 +26,7 @@ import { ThemeService } from '../../core/services/theme.service';
                 [attr.lang]="lang"
                 [attr.aria-label]="lang === 'es' ? 'Español' : 'English'"
                 [attr.aria-pressed]="i18n.lang() === lang"
+                [disabled]="!preferencesReady()"
                 (click)="i18n.setLang(lang)"
               >
                 {{ lang.toUpperCase() }}
@@ -37,6 +38,7 @@ import { ThemeService } from '../../core/services/theme.service';
             class="theme-toggle"
             [attr.aria-label]="'nav.theme' | t"
             [attr.aria-pressed]="theme.mode() === 'dark'"
+            [disabled]="!preferencesReady()"
             (click)="theme.toggle()"
           >
             <svg
@@ -68,4 +70,9 @@ export class Header {
   protected readonly i18n = inject(I18nService);
   protected readonly theme = inject(ThemeService);
   protected readonly name = personal.name;
+  protected readonly preferencesReady = signal(false);
+
+  constructor() {
+    afterNextRender(() => this.preferencesReady.set(true));
+  }
 }

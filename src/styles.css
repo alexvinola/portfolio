@@ -171,6 +171,9 @@ summary {
 .language-switch [aria-pressed='true'] {
   background: var(--ink);
   color: var(--paper);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
 }
 
 .language-switch [aria-pressed='false']:hover {
@@ -181,6 +184,10 @@ summary {
   position: relative;
   z-index: 1;
   outline-offset: 2px;
+}
+
+:is(.language-switch button, .theme-toggle):disabled {
+  pointer-events: none;
 }
 
 .theme-toggle[aria-pressed='true'] .theme-moon,
