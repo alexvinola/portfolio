@@ -1,14 +1,24 @@
 import { Localized } from './localized.model';
 
-export interface ExperienceItem {
+export interface ExperienceRole {
   id: string;
-  company: Localized;
   role: Localized;
-  location?: Localized;
   period: Localized;
   current?: boolean;
   summary: Localized;
   description: Localized[];
   technologies: Localized[];
+}
+
+export interface ExperienceItem extends ExperienceRole {
+  company: Localized;
+  location?: Localized;
   link?: string;
+}
+
+export interface EmployerExperience {
+  company: string;
+  location: Localized;
+  period: Localized;
+  roles: (ExperienceRole & { project: Localized })[];
 }
