@@ -10,12 +10,12 @@ export const projects: ProjectItem[] = [
       en: 'First prize · NASA Space Apps Challenge in Zaragoza',
     },
     summary: {
-      es: 'Desarrollamos un prototipo para que un astronauta pueda comprobar su nivel de fatiga sin conexión. Utiliza la cámara del portátil y una prueba de tiempo de reacción.',
-      en: 'We built a prototype that lets astronauts check their fatigue levels offline using a laptop camera and a reaction time test.',
+      es: 'Prototipo para que un astronauta compruebe su fatiga sin conexión con la cámara del portátil y una prueba de reacción.',
+      en: 'An offline prototype that lets astronauts check their fatigue using a laptop camera and a reaction time test.',
     },
     contribution: {
-      es: 'En el equipo de tres, trabajé en la detección de fatiga, la prueba de reacción y el agente local con Gemma.',
-      en: 'On the three-person team, I worked on fatigue detection, the reaction time test and the local Gemma agent.',
+      es: 'En el equipo de tres, trabajé en ambas mediciones y en el agente local con Gemma.',
+      en: 'On the three-person team, I worked on both measurements and the local Gemma agent.',
     },
     description: {
       es: 'La cámara registra señales como los bostezos y el panel incluye una prueba de tiempo de reacción. Un clasificador estima la fatiga, un motor de reglas selecciona una recomendación y Gemma la explica en lenguaje natural. Todo se procesa en el portátil.',
@@ -29,6 +29,27 @@ export const projects: ProjectItem[] = [
       es: 'Seleccionado para la fase internacional',
       en: 'Selected for the international round',
     },
+    showPreview: true,
+    gallery: [
+      {
+        src: '/projects/pulsar/welcome.webp',
+        width: 1432,
+        height: 752,
+        alt: {
+          es: 'Pantalla de bienvenida de PULSAR con su mascota saludando sobre un fondo estrellado.',
+          en: 'PULSAR welcome screen with its mascot waving against a starry background.',
+        },
+        caption: { es: 'Pantalla inicial', en: 'Welcome screen' },
+      },
+      {
+        src: '/projects/pulsar/reaction-test.webp',
+        alt: {
+          es: 'Pantalla de la prueba de reacción de PULSAR con el área que se ilumina como estímulo.',
+          en: 'PULSAR reaction test screen with the area that lights up as a stimulus.',
+        },
+        caption: { es: 'Prueba de tiempo de reacción', en: 'Reaction time test' },
+      },
+    ],
     technologies: ['Python', 'FastAPI', 'Next.js', 'MediaPipe', 'Gemma'],
     category: 'ai',
     links: {

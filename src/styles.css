@@ -301,6 +301,49 @@ summary {
   font-weight: 600;
 }
 
+.project-overview {
+  width: 100%;
+  margin-block-start: 0.95rem;
+}
+
+.project-preview {
+  border: 1px solid var(--line);
+}
+
+.project-preview-image {
+  display: block;
+}
+
+.project-preview-image img {
+  width: 100%;
+  height: auto;
+}
+
+.project-preview-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding: 0.65rem 0.85rem;
+  border-block-start: 1px solid var(--line);
+  background: color-mix(in oklch, var(--brand) 7%, var(--paper));
+  color: var(--muted);
+}
+
+@media (min-width: 70rem) {
+  .project-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: start;
+    gap: 1rem;
+  }
+
+  .project-overview .entry-description {
+    margin-block-start: 0;
+  }
+}
+
 .entry-description {
   max-width: 56ch;
   margin-block-start: 0.85rem;
@@ -313,8 +356,7 @@ summary {
   font-size: 0.85rem;
 }
 
-.entry-links,
-.role-details {
+.entry-links {
   margin-block-start: auto;
   padding-block-start: 0.6rem;
 }
@@ -343,6 +385,7 @@ a.text-link,
 
 .role-details {
   width: 100%;
+  margin-block-start: 0.6rem;
 }
 .role-details summary {
   width: fit-content;
