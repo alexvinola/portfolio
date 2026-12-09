@@ -11,9 +11,9 @@ const output = '.generated/profile';
 const labels = translations[defaultLang];
 const text = (value: Localized) => resolveLocalized(value, defaultLang);
 const link = (label: string, url: string) => `[${label}](${new URL(url, personal.siteUrl).href})`;
-const profile = `${personal.role} · ${text(personal.location)}.`;
 const currentRole = experience.find((item) => item.current);
-const fullProfile = `${text(currentRole?.role ?? personal.role)} · ${text(personal.location)}.`;
+const roleTitle = text(currentRole?.role ?? personal.role);
+const fullProfile = `${roleTitle} · ${text(personal.location)}.`;
 const { duration, since } = personal.professionalExperience;
 const experienceStart = text(since);
 const relocation = `${text(personal.relocation.label)} (${personal.relocation.regions.join(', ')})`;
@@ -116,22 +116,27 @@ const markdown = [
   '',
 ].join('\n');
 
+const llmsLocation = 'Zaragoza, Spain';
 const llms = [
-  `# ${personal.name}`,
+  `# ${personal.fullName}`,
   '',
-  `> ${profile} ${text(personal.aiProfile)}`,
+  `> ${roleTitle} at hiberus (${llmsLocation}). ${duration} of professional experience (since ${experienceStart}) building distributed systems and full-stack applications with Java/Spring Boot, C#/.NET, Python and Angular. In GenAI, designs agentic systems with tool calling and MCP, and evaluates them with MLflow.`,
+  '',
+  `- Location: ${llmsLocation} (${personal.timeZone}). ${relocation}.`,
+  '- Languages: Spanish (native), English (B2, professional working proficiency).',
+  "- Highlights: First prize at NASA Space Apps Challenge Zaragoza 2026 (PULSAR); L3 production support for Sportium's real-time sports data platform; open-source Go CLI (Stemma).",
+  `- Contact: ${personal.email}`,
   '',
   '## Start here',
   '',
-  `- ${link(labels['profile.markdown'], '/index.md')}: professional profile, technologies by role and project, and links to repositories and demos.`,
-  `- ${cvLink}: curriculum vitae in PDF.`,
+  `- ${link(labels['profile.markdown'], '/index.md')}: full profile with roles, dates, technologies and projects.`,
+  `- ${cvLink}: curriculum vitae.`,
   '',
   '## Portfolio sections',
   '',
   `- ${experienceLink}: employers, roles and dates.`,
-  `- ${projectsLink}: personal and team projects, with code and demos where available.`,
+  `- ${projectsLink}: personal and team projects, with code and demos.`,
   `- ${contactLink}: email and public profiles.`,
-  `- ${link('Homepage', '/')}: complete portfolio in English and Spanish.`,
   '',
 ].join('\n');
 
