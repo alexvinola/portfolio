@@ -11,7 +11,7 @@ import { ThemeService } from '../../core/services/theme.service';
   template: `
     <header class="site-header">
       <div class="page-width header-layout">
-        <a class="brand" href="#" [attr.aria-label]="name">AV<span>.</span></a>
+        <a class="brand" href="#" [attr.aria-label]="name">av_</a>
         <nav class="site-nav" [attr.aria-label]="'nav.main' | t">
           <a href="#experience">{{ 'nav.experience' | t }}</a>
           <a href="#projects">{{ 'nav.projects' | t }}</a>

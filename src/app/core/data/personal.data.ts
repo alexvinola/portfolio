@@ -17,8 +17,8 @@ export const personal = {
   shortName: 'Alex Viñola',
   role,
   profile: {
-    es: 'Trabajo en GenAI, arquitectura de software y desarrollo full stack con Java, .NET y Angular.',
-    en: 'I work on GenAI, software architecture and full-stack development with Java, .NET and Angular.',
+    es: 'Diseño y evalúo agentes de IA con tool calling y MCP. También trabajo en arquitectura de software y desarrollo aplicaciones full stack con Java, .NET y Angular, incluidas APIs REST e integraciones con otros sistemas.',
+    en: 'I design and evaluate AI agents with tool calling and MCP. I work on software architecture and build full-stack applications with Java, .NET and Angular, including REST APIs and integrations with other systems.',
   } satisfies Localized,
   tagline: 'Java · C# · TypeScript · Angular · Spring Boot · IA',
   location: {

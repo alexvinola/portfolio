@@ -14,8 +14,14 @@ import { TypedText } from '../../shared/ui/typed-text/typed-text';
       <h1 id="profile-name">
         {{ profile.givenName }} <span>{{ profile.familyName }}</span>
       </h1>
-      <p class="profile-role"><app-typed-text [words]="profile.typedRoles" /></p>
-      <p class="profile-summary">{{ profile.profile | loc }}</p>
+      <div id="about">
+        <p class="profile-role"><app-typed-text [words]="profile.typedRoles" /></p>
+        <p class="profile-summary">{{ profile.profile | loc }}</p>
+        <ul class="profile-languages">
+          <li>{{ 'profile.language.es' | t }}</li>
+          <li>{{ 'profile.language.en' | t }}</li>
+        </ul>
+      </div>
       <div class="hero-actions flex flex-wrap items-center">
         <a class="hero-action primary-action" href="#contact">
           {{ 'hero.cta.contact' | t }} <span aria-hidden="true">↓</span>

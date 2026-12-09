@@ -5,7 +5,6 @@ import { I18nService } from '../../core/services/i18n.service';
 import { SeoService } from '../../core/services/seo.service';
 import { Footer } from '../../layout/footer/footer';
 import { Header } from '../../layout/header/header';
-import { About } from '../../sections/about/about';
 import { Contact } from '../../sections/contact/contact';
 import { Experience } from '../../sections/experience/experience';
 import { Focus } from '../../sections/focus/focus';
@@ -15,18 +14,7 @@ import { Skills } from '../../sections/skills/skills';
 
 @Component({
   selector: 'app-home',
-  imports: [
-    Header,
-    Footer,
-    Hero,
-    About,
-    Experience,
-    Projects,
-    Focus,
-    Skills,
-    Contact,
-    TranslatePipe,
-  ],
+  imports: [Header, Footer, Hero, Experience, Projects, Focus, Skills, Contact, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a href="#main" class="skip-link">{{ 'skip.content' | t }}</a>
@@ -41,7 +29,6 @@ import { Skills } from '../../sections/skills/skills';
       ></section>
       <section appProjects class="ledger" id="projects" aria-labelledby="projects-title"></section>
       <div class="supplementary">
-        <app-about />
         <app-focus />
         <app-skills />
       </div>

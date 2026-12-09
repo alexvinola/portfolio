@@ -48,6 +48,8 @@ const markdown = [
   '',
   profile,
   '',
+  [labels['profile.language.es'], labels['profile.language.en']].join(' · '),
+  '',
   mainLinks.join(' · '),
   '',
   `## ${labels['experience.title']}`,
@@ -83,5 +85,6 @@ const llms = [
 ].join('\n');
 
 mkdirSync(output, { recursive: true });
-writeFileSync(join(output, 'index.md'), markdown);
-writeFileSync(join(output, 'llms.txt'), llms);
+// Declare UTF-8 even when a static host omits the charset.
+writeFileSync(join(output, 'index.md'), '\uFEFF' + markdown);
+writeFileSync(join(output, 'llms.txt'), '\uFEFF' + llms);

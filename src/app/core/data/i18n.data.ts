@@ -21,7 +21,6 @@ export const translations: Record<Lang, Dict> = {
     'projects.category.mobile': 'Móvil',
     'projects.category.tooling': 'Herramientas',
     'projects.category.learning': 'Aprendizaje',
-    'nav.about': 'Sobre mí',
     'nav.experience': 'Experiencia',
     'nav.projects': 'Proyectos',
     'nav.skills': 'Skills',
@@ -36,18 +35,8 @@ export const translations: Record<Lang, Dict> = {
     'hero.desc.html':
       'Centrado en <strong>GenAI</strong> y desarrollo full stack con <strong>Java, .NET y Angular</strong>. Diseño agentes de IA (tool calling, MCP, evals) y construyo sistemas con microservicios y Clean Architecture.',
 
-    'about.label': '01 — About',
-    'about.title.line1': 'Construyo sistemas,',
-    'about.title.line2': 'no solo código.',
-    'about.p1':
-      'Senior Software Engineer con base full stack en Java, .NET y Angular. Trabajo con microservicios, Clean Architecture, arquitectura hexagonal y principios SOLID. He construido APIs REST, integraciones con sistemas externos y plataformas de datos en tiempo real.',
-    'about.p2':
-      'Hoy me centro en GenAI: diseño agentes de IA con tool calling y MCP, defino evals y métricas para medirlos e impulso el desarrollo asistido por IA en la empresa. También exploro Go y stacks modernos para no quedarme nunca quieto.',
-    'about.lang.es': 'Español — Nativo',
-    'about.lang.en': 'Inglés — B2 Avanzado',
-
-    // 'about.term.status': 'empleado &amp; <strong>abierto a proyectos interesantes</strong>',
-    'about.term.status': 'empleado',
+    'profile.language.es': 'Español — Nativo',
+    'profile.language.en': 'Inglés — B2 Avanzado',
 
     'experience.label': '02 — Experience',
     'experience.title': 'Experiencia profesional',
@@ -107,7 +96,6 @@ export const translations: Record<Lang, Dict> = {
     'projects.category.mobile': 'Mobile',
     'projects.category.tooling': 'Tooling',
     'projects.category.learning': 'Learning',
-    'nav.about': 'About',
     'nav.experience': 'Experience',
     'nav.projects': 'Projects',
     'nav.skills': 'Skills',
@@ -122,18 +110,8 @@ export const translations: Record<Lang, Dict> = {
     'hero.desc.html':
       'Focused on <strong>GenAI</strong> and full stack development with <strong>Java, .NET and Angular</strong>. I design AI agents (tool calling, MCP, evals) and build systems with microservices and Clean Architecture.',
 
-    'about.label': '01 — About',
-    'about.title.line1': 'Crafting systems,',
-    'about.title.line2': 'not just code.',
-    'about.p1':
-      'Senior Software Engineer with a full stack background in Java, .NET and Angular. I work with microservices, Clean Architecture, hexagonal architecture and SOLID principles. I\'ve built REST APIs, external system integrations and real-time data platforms.',
-    'about.p2':
-      'Today I focus on GenAI: I design AI agents with tool calling and MCP, define evals and metrics to measure them, and drive AI-assisted development across the company. I also explore Go and modern stacks to keep growing.',
-    'about.lang.es': 'Spanish — Native',
-    'about.lang.en': 'English — B2 Advanced',
-
-    // 'about.term.status': 'employed &amp; <strong>open to interesting projects</strong>',
-    'about.term.status': 'employed',
+    'profile.language.es': 'Spanish — Native',
+    'profile.language.en': 'English — B2 Advanced',
 
     'experience.label': '02 — Experience',
     'experience.title': 'Professional experience',
