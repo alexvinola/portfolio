@@ -16,7 +16,6 @@ import { ProjectDetail } from '../../shared/ui/project-detail/project-detail';
       <a class="text-link" [href]="github">GitHub <span aria-hidden="true">↗</span></a>
     </div>
     @for (project of items; track project.id) {
-      @let preview = project.showPreview ? project.gallery?.[0] : undefined;
       <article class="ledger-entry project-entry" [id]="project.id">
         <p class="entry-meta meta-label">
           {{ 'projects.category.' + project.category | t }}
@@ -26,50 +25,12 @@ import { ProjectDetail } from '../../shared/ui/project-detail/project-detail';
         </p>
         <h3>{{ project.name }}</h3>
         <p class="entry-context">{{ project.tagline | loc }}</p>
-        <div [class.project-overview]="preview !== undefined">
-          @if (preview) {
-            <figure class="project-preview">
-              <a
-                class="project-preview-image"
-                [href]="preview.src"
-                [attr.aria-label]="('projects.gallery.full' | t) + ': ' + (preview.alt | loc)"
-              >
-                <img
-                  [src]="preview.src"
-                  [alt]="preview.alt | loc"
-                  [attr.width]="preview.width ?? null"
-                  [attr.height]="preview.height ?? null"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-              @if (preview.caption || project.links?.demo) {
-                <figcaption class="project-preview-caption">
-                  @if (preview.caption) {
-                    <span class="meta-label">{{ preview.caption | loc }}</span>
-                  }
-                  @if (project.links?.demo; as demo) {
-                    <a
-                      class="text-link"
-                      [href]="demo"
-                      [attr.aria-label]="project.name + ' · ' + ('projects.cta.demo' | t)"
-                    >
-                      {{ 'projects.cta.demo' | t }} <span aria-hidden="true">↗</span>
-                    </a>
-                  }
-                </figcaption>
-              }
-            </figure>
-          }
-          <div>
-            <p class="entry-description">
-              {{ project.summary | loc }} {{ project.contribution | loc }}
-            </p>
-            @if (project.status) {
-              <p class="project-status">{{ project.status | loc }}</p>
-            }
-          </div>
-        </div>
+        <p class="entry-description">
+          {{ project.summary | loc }} {{ project.contribution | loc }}
+        </p>
+        @if (project.status) {
+          <p class="project-status">{{ project.status | loc }}</p>
+        }
         <div class="entry-links flex flex-wrap items-center gap-x-4">
           @if (!project.sourcePrivate && project.links?.github; as url) {
             <a
@@ -80,7 +41,7 @@ import { ProjectDetail } from '../../shared/ui/project-detail/project-detail';
               {{ 'projects.cta.code' | t }} <span aria-hidden="true">↗</span>
             </a>
           }
-          @if (!preview && project.links?.demo; as url) {
+          @if (project.links?.demo; as url) {
             <a
               class="text-link"
               [href]="url"
@@ -98,7 +59,7 @@ import { ProjectDetail } from '../../shared/ui/project-detail/project-detail';
               {{ 'projects.cta.article' | t }} <span aria-hidden="true">↗</span>
             </a>
           }
-          @if (!preview && project.gallery?.[0]; as screenshot) {
+          @if (project.gallery?.[0]; as screenshot) {
             <a
               class="text-link"
               [href]="screenshot.src"

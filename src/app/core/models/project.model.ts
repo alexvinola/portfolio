@@ -7,8 +7,6 @@ export interface ProjectImage {
   src: string;
   alt: Localized;
   caption?: Localized;
-  width?: number;
-  height?: number;
 }
 
 export interface ProjectDetailSection {
@@ -28,8 +26,6 @@ export interface ProjectItem {
   sourcePrivate?: boolean;
   details?: ProjectDetailSection[];
   gallery?: ProjectImage[];
-  /** Display the first gallery image inline in the project listing. */
-  showPreview?: boolean;
   technologies: string[];
   category: ProjectCategory;
   highlights?: Localized[];
