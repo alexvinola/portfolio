@@ -12,6 +12,7 @@ const yearsOfExperience = '3+';
 
 export const personal = {
   siteUrl: 'https://alexvinola.com/',
+  siteSourceUrl: 'https://github.com/alexvinola/portfolio',
   name: `${givenName} ${familyName}`,
   fullName: `${givenName} ${familyName} Robles`,
   givenName,

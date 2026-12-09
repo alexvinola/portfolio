@@ -81,6 +81,7 @@ export const translations: Record<Lang, Dict> = {
     'contact.title.line2': 'algo juntos.',
 
     'footer.location': 'Zaragoza, España',
+    'footer.source': 'Código de esta web',
   },
   en: {
     'skip.content': 'Skip to content',
@@ -157,5 +158,6 @@ export const translations: Record<Lang, Dict> = {
     'contact.title.line2': 'something together.',
 
     'footer.location': 'Zaragoza, Spain',
+    'footer.source': 'Site source code',
   },
 };
