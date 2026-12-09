@@ -3,7 +3,9 @@ import { harmoniaGallery } from './harmonia.gallery';
 
 export const projects: ProjectItem[] = [
   {
+    id: 'pulsar',
     name: 'PULSAR',
+    context: { es: 'Hackathon en equipo', en: 'Hackathon team project' },
     tagline: {
       es: 'Primer premio · NASA Space Apps Challenge de Zaragoza',
       en: 'First prize · NASA Space Apps Challenge in Zaragoza',
@@ -11,6 +13,10 @@ export const projects: ProjectItem[] = [
     summary: {
       es: 'Desarrollamos un prototipo para que un astronauta pueda comprobar su nivel de fatiga sin conexión. Utiliza la cámara del portátil y una prueba de tiempo de reacción.',
       en: 'We built a prototype that lets astronauts check their fatigue levels offline using a laptop camera and a reaction time test.',
+    },
+    contribution: {
+      es: 'En el equipo de tres, trabajé en la detección de fatiga, la prueba de reacción y el agente local con Gemma.',
+      en: 'On the three-person team, I worked on fatigue detection, the reaction time test and the local Gemma agent.',
     },
     description: {
       es: 'La cámara registra señales como los bostezos y el panel incluye una prueba de tiempo de reacción. Un clasificador estima la fatiga, un motor de reglas selecciona una recomendación y Gemma la explica en lenguaje natural. Todo se procesa en el portátil.',
@@ -35,7 +41,9 @@ export const projects: ProjectItem[] = [
     year: '2026',
   },
   {
+    id: 'harmonia',
     name: 'Harmonia',
+    context: { es: 'Proyecto personal', en: 'Personal project' },
     tagline: {
       es: 'Soporte e ingeniería, conectados.',
       en: 'Support and engineering, connected.',
@@ -43,6 +51,10 @@ export const projects: ProjectItem[] = [
     summary: {
       es: 'Plataforma multi-tenant de Helpdesk y gestión de incidentes. Conecta las peticiones de clientes con el trabajo de ingeniería, con workflows configurables mediante un editor visual.',
       en: 'A multi-tenant Helpdesk and incident management platform. It connects customer requests with engineering work, with configurable workflows built in a visual editor.',
+    },
+    contribution: {
+      es: 'Construí la plataforma en Java y Angular. Estoy integrando Kadmos, un agente de investigación de incidentes con evaluaciones y trazas en MLflow.',
+      en: 'I built the platform in Java and Angular. I’m integrating Kadmos, an incident investigation agent with evals and MLflow tracing.',
     },
     description: {
       es: 'Harmonia reúne el soporte al cliente y la gestión de incidentes técnicos en una misma aplicación. Una petición de Helpdesk puede escalarse a un incidente que ingeniería acepta o devuelve, manteniendo el contexto y la trazabilidad en ambos lados. Cada organización trabaja con sus propios datos, roles y flujos configurables.',
@@ -116,10 +128,15 @@ export const projects: ProjectItem[] = [
     year: '2026',
   },
   {
+    id: 'stemma-cli',
     name: 'Stemma CLI',
     summary: {
-      es: 'Escribe el contexto de tu repositorio una vez y compílalo al formato nativo de cada agente de código. Un compilador determinista, local y sin dependencias, con artefactos verificados en CI.',
-      en: 'Write your repository context once and compile it into each coding agent’s native format. A deterministic, local compiler with zero dependencies and CI-verified artifacts.',
+      es: 'Mantiene las instrucciones de repositorio sincronizadas entre Copilot, Claude Code, Codex y Kiro.',
+      en: 'Keeps repository instructions in sync across Copilot, Claude Code, Codex and Kiro.',
+    },
+    contribution: {
+      es: 'Construí un compilador local y determinista en Go con artefactos verificados en CI.',
+      en: 'I built a deterministic, local compiler in Go with CI-verified artifacts.',
     },
     tagline: {
       es: 'Un contexto. Todos los agentes de código.',
@@ -153,10 +170,19 @@ export const projects: ProjectItem[] = [
     year: '2026',
   },
   {
+    id: 'ai-playground',
     name: 'AI Playground',
     tagline: {
       es: 'Experimentos rápidos con modelos generativos',
       en: 'Quick experiments with generative models',
+    },
+    summary: {
+      es: 'Laboratorio para probar ideas con modelos generativos antes de llevarlas a un flujo estable.',
+      en: 'A sandbox for testing generative model ideas before turning them into a repeatable workflow.',
+    },
+    contribution: {
+      es: 'Escribí notebooks en Python para experimentar con RAG, embeddings y evaluación.',
+      en: 'I wrote Python notebooks to experiment with RAG, embeddings and evaluation.',
     },
     description: {
       es: 'Espacio de exploración con modelos generativos, RAG, embeddings y evaluación. Pensado para iterar deprisa sobre ideas antes de llevarlas a un workflow estable.',
@@ -169,10 +195,19 @@ export const projects: ProjectItem[] = [
     year: '2026',
   },
   {
+    id: 'portfolio',
     name: 'Portfolio',
     tagline: {
       es: 'Web personal en Angular + Tailwind',
       en: 'Personal site in Angular + Tailwind',
+    },
+    summary: {
+      es: 'Perfil bilingüe con experiencia y proyectos accesibles desde el HTML inicial.',
+      en: 'A bilingual profile with experience and projects accessible from the initial HTML.',
+    },
+    contribution: {
+      es: 'Migré la web de Next.js a Angular y Tailwind, con prerender y un perfil Markdown generado desde los mismos datos.',
+      en: 'I migrated the site from Next.js to Angular and Tailwind, with prerendering and a Markdown profile generated from the same data.',
     },
     description: {
       es: 'Este mismo portfolio, construido con Angular moderno, Tailwind v4, SSR/prerender y un modelo de contenido tipado para mantenerlo fácil de editar. Migrado desde una versión anterior en React Next.js.',
@@ -185,3 +220,14 @@ export const projects: ProjectItem[] = [
     year: '2026',
   },
 ];
+
+export const featuredProjects = projects.filter((project) => project.featured);
+
+export const aiWorkflows = {
+  name: 'AI Workflows',
+  url: 'https://github.com/alexvinola/AI_Workflows',
+  summary: {
+    es: 'Notebooks sobre orquestación de agentes, evaluación de modelos y automatización con LLMs.',
+    en: 'Notebooks on agent orchestration, model evaluation and automation with LLMs.',
+  },
+};

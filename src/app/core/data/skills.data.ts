@@ -106,3 +106,35 @@ export const conceptualSkills: ConceptualSkillGroup[] = [
     items: ['LLM Agents', 'Prompt Engineering', 'Evaluation Frameworks', 'RAG', 'Workflow Automation', 'MCP'],
   },
 ];
+
+export const technicalSkills: ConceptualSkillGroup[] = [
+  {
+    title: { es: 'Backend y arquitectura', en: 'Backend & architecture' },
+    items: [
+      'Java', 'Spring Boot', 'Spring Modulith', 'C#', '.NET', 'Python', 'FastAPI', 'Go',
+      'microservices', 'REST APIs', 'OpenAPI', 'Hexagonal Architecture', 'Clean Architecture', 'SOLID',
+    ],
+  },
+  {
+    title: { es: 'Ingeniería de IA', en: 'AI engineering' },
+    items: [
+      'agent orchestration', 'agent evaluation', 'LLM-as-a-judge', 'tool calling',
+      'Model Context Protocol (MCP)', 'MLflow', 'RAG', 'embeddings', 'Hugging Face Transformers',
+    ],
+  },
+  {
+    title: { es: 'Frontend y sistemas en tiempo real', en: 'Frontend & real-time systems' },
+    items: ['Angular', 'TypeScript', 'Tailwind CSS', 'Next.js', 'SignalR', 'WebSockets'],
+  },
+  {
+    title: { es: 'Datos e infraestructura', en: 'Data & infrastructure' },
+    items: [
+      'PostgreSQL', 'RabbitMQ', 'distributed caching', 'Docker', 'Kubernetes',
+      'Azure', 'Azure Functions', 'AWS', 'Cloudflare',
+    ],
+  },
+  {
+    title: { es: 'Prácticas de ingeniería', en: 'Engineering practices' },
+    items: ['Spec-Driven Development (SDD)', 'AI-assisted development', 'CI/CD', 'automated testing', 'code reviews', 'Agile/Scrum'],
+  },
+];

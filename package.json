@@ -3,8 +3,12 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
+    "generate:profile": "tsc -p tsconfig.profile.json && node .generated/profile-build/scripts/build-profile.js",
+    "prestart": "npm run generate:profile",
     "start": "ng serve",
+    "prebuild": "npm run generate:profile",
     "build": "ng build",
+    "prewatch": "npm run generate:profile",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:portfolio_ng": "node dist/portfolio_ng/server/server.mjs"

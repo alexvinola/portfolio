@@ -31,19 +31,18 @@ Decidí rehacer este portfolio como oportunidad para:
 
 ### Decisiones técnicas destacables
 
-- **Sin librerías de animación, iconos ni i18n externas.** Animaciones con `IntersectionObserver` propio, iconos en SVG inline y archivos locales de [Simple Icons](https://simpleicons.org) y [Devicon](https://devicon.dev), i18n con `signal` + un pipe propio (`| loc`).
-- **Color tokens en OKLCH** con tema dark/light que el usuario puede alternar (con persistencia en `localStorage`).
-- **Scroll-spy** propio que sincroniza la URL con la sección visible (`/` → `/#about` → `/#contact`...) usando `IntersectionObserver` + `history.replaceState`.
-- **Tipografías Space Grotesk + JetBrains Mono** para una estética técnica/brutalist controlada.
+- **Portada editorial** con los tres puestos más recientes, un desplegable para la trayectoria anterior y un listado de proyectos propio.
+- **Tema claro y oscuro** con preferencia persistida en `localStorage`.
+- **Space Grotesk y JetBrains Mono**, las tipografías del portfolio original.
 
 ## 📈 Aprendizajes y mejoras clave
 
-- ✅ **Angular moderno con signals**: estado reactivo declarativo (i18n, scroll-spy, theme, expand/collapse) sin `Subject` ni `BehaviorSubject`.
+- ✅ **Angular moderno con signals** para el idioma y el tema.
 - ✅ **Modelo de contenido tipado y traducible**: cada campo es `string | { es; en }` y se resuelve en runtime con un único pipe `| loc`. Detección automática del idioma del navegador con fallback a inglés.
 - ✅ **SEO y accesibilidad**:
   - Metadatos `og:` y `twitter:`, `canonical`, `lang` sincronizado con el idioma activo.
   - Estructura semántica (`<header>`, `<main>`, `<section>`, `<article>`, `<nav>`).
-  - Skip-link, `prefers-reduced-motion`, contraste WCAG AAA en el tema oscuro suavizado.
+  - Enlace de salto al contenido y navegación con teclado.
 - ✅ **Optimización del rendimiento**:
   - Pre-render estático de la ruta principal → first paint instantáneo.
   - Todos los logos de tecnologías son SVGs locales, evitando timeouts y cambios de CDNs externos. Los de Simple Icons viven en `public/logos/simple-icons/`, con su versión y licencia documentadas.
@@ -67,15 +66,20 @@ npm start
 # Build de producción + pre-render
 npm run build
 
-# Servir el bundle SSR construido
-npm run serve:ssr:portfolio_ng
+# Vista previa del resultado estático (http://localhost:4210)
+python3 -m http.server 4210 --bind 127.0.0.1 --directory dist/portfolio_ng/browser
 ```
+
+El build genera `index.md` y `llms.txt` desde los datos de `src/app/core/data/` en
+el idioma por defecto. Los dos archivos salen en `dist/portfolio_ng/browser/`
+junto al HTML prerenderizado. `npm start` también los genera al arrancar.
 
 ## Proyectos y galerías
 
-Los proyectos se editan en `src/app/core/data/projects.data.ts`. El orden del array
-es el orden de las tarjetas. Todas abren un modal: `summary` es el resumen opcional
-de la tarjeta; `description`, `highlights` y `details` forman el contenido ampliado.
+Los proyectos se editan en `src/app/core/data/projects.data.ts`. Los marcados como
+`featured` aparecen en el mismo orden en la portada y en Markdown. `summary` y
+`contribution` resumen el problema y la aportación. `description`, `highlights`
+y `details` forman el contenido ampliado del diálogo.
 Los textos admiten `{ es: '…', en: '…' }`.
 
 Para añadir capturas a **cualquier proyecto**:
