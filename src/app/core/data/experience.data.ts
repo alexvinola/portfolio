@@ -35,8 +35,8 @@ export const experience: ExperienceItem[] = [
         en: 'Define evaluation frameworks, metrics and baselines to assess agent behavior across versions, using MLflow for tracing and experimentation.',
       },
       {
-        es: 'Contribuyo a iniciativas internas de ingeniería con IA en hiberus. Evalúo agentes de código, técnicas de gestión de contexto y desarrollo guiado por especificaciones (SDD) para integrarlos en el ciclo de desarrollo de software (SDLC).',
-        en: 'Contribute to internal AI engineering initiatives at hiberus by evaluating coding agents, context management and Spec-Driven Development (SDD) for integration into the software development lifecycle (SDLC).',
+        es: 'Contribuyo a iniciativas internas de ingeniería con IA en hiberus. Trabajo con agentes autónomos de código y desarrollo guiado por especificaciones (SDD). Investigo y evalúo flujos de trabajo con agentes, técnicas de gestión de contexto y herramientas y metodologías para integrar la IA en el ciclo de desarrollo de software (SDLC).',
+        en: 'Contribute to internal AI engineering initiatives at hiberus. Work with autonomous coding agents and Spec-Driven Development (SDD). Research and evaluate agent workflows, context management techniques, and engineering tools and methods for integrating AI into the software development lifecycle (SDLC).',
       },
       {
         es: 'Clientes · Ferrovial y Cruz Roja.',
@@ -78,8 +78,8 @@ export const experience: ExperienceItem[] = [
     },
     description: [
       {
-        es: 'Desarrollé microservicios .NET que distribuían datos deportivos en vivo a las webs de Sportium. Usé SignalR y WebSockets para enviar las actualizaciones y varios niveles de caché para mantener baja la latencia.',
-        en: "Built .NET microservices that distributed live sports data to Sportium's sites, using SignalR and WebSockets to push updates and layered caching to keep response times low.",
+        es: 'Desarrollé microservicios .NET que distribuían datos deportivos en vivo a las webs de apuestas de Sportium. Usé SignalR y WebSockets para enviar las actualizaciones y varios niveles de caché para mantener baja la latencia.',
+        en: "Built .NET microservices that distributed live sports data to Sportium's betting sites, using SignalR and WebSockets to push updates and layered caching to keep response times low.",
       },
       {
         es: 'Desarrollé funcionalidades en Angular y entregué cambios mediante CI/CD. La arquitectura distribuida usaba Cloudflare para facilitar la escalabilidad y la alta disponibilidad.',
