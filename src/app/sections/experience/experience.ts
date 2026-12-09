@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { experience } from '../../core/data/experience.data';
+import { experience, hiberus } from '../../core/data/experience.data';
 import { personal } from '../../core/data/personal.data';
 import { RevealDirective } from '../../core/directives/reveal.directive';
 import { LocalizedPipe } from '../../core/pipes/localized.pipe';
@@ -24,8 +24,12 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
           }
         </p>
         <div>
-          <h3>{{ item.role | loc }}</h3>
-          <p class="entry-context">{{ item.company | loc }}</p>
+          @if (item.project) {
+            <h4>{{ item.role | loc }}</h4>
+          } @else {
+            <h3>{{ item.role | loc }}</h3>
+          }
+          <p class="entry-context">{{ (item.project ?? item.company) | loc }}</p>
           <p class="entry-description">{{ item.summary | loc }}</p>
           <details class="role-details">
             <summary class="text-link">{{ 'experience.cta.details' | t }}</summary>
@@ -43,6 +47,15 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
         </div>
       </article>
     </ng-template>
+    <section class="experience-employer" aria-labelledby="hiberus-employer">
+      <header appReveal class="employer-heading">
+        <h3 id="hiberus-employer">{{ employer.company }}</h3>
+        <p class="entry-meta meta-label">{{ employer.location | loc }} · {{ employer.period | loc }}</p>
+      </header>
+      @for (item of employer.roles; track item.id) {
+        <ng-container *ngTemplateOutlet="entry; context: { $implicit: item }" />
+      }
+    </section>
     @for (item of recentItems; track item.id) {
       <ng-container *ngTemplateOutlet="entry; context: { $implicit: item }" />
     }
@@ -57,7 +70,8 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
   `,
 })
 export class Experience {
-  protected readonly recentItems = experience.slice(0, 3);
-  protected readonly earlierItems = experience.slice(3);
+  protected readonly employer = hiberus;
+  protected readonly recentItems = experience.slice(0, 1);
+  protected readonly earlierItems = experience.slice(1);
   protected readonly linkedin = personal.social.linkedin;
 }
