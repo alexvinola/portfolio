@@ -2,6 +2,7 @@ import { ExperienceItem } from '../models/experience.model';
 
 export const experience: ExperienceItem[] = [
   {
+    id: 'hiberus-genai',
     company: {
       es: 'hiberus · Zaragoza, España',
       en: 'hiberus · Zaragoza, Spain',
@@ -12,6 +13,10 @@ export const experience: ExperienceItem[] = [
       en: 'Jul 2026 — Present',
     },
     current: true,
+    summary: {
+      es: 'Colaboro con el Digital Hub de Ferrovial en arquitectura y desarrollo de productos digitales. Diseño agentes con tool calling y MCP, defino métricas y líneas base para evaluarlos con MLflow e investigo cómo integrar la IA en el ciclo de desarrollo de hiberus.',
+      en: 'I work with Ferrovial’s Digital Hub on software architecture and digital products. I build agents with tool calling and MCP, define metrics and baselines to evaluate them with MLflow, and explore how to integrate AI into the development lifecycle at hiberus.',
+    },
     description: [
       {
         es: 'Trabajo en arquitectura de software, diseño técnico e implementación con Java, Spring Boot, Angular y Python. Actualmente colaboro con el Digital Hub de Ferrovial, donde participo en las decisiones de arquitectura y en el desarrollo de productos digitales con prácticas de ingeniería que integran la IA desde el diseño.',
@@ -48,6 +53,7 @@ export const experience: ExperienceItem[] = [
     ],
   },
   {
+    id: 'sportium',
     company: {
       es: 'Hiberus · Zaragoza, España',
       en: 'Hiberus · Zaragoza, Spain',
@@ -58,6 +64,10 @@ export const experience: ExperienceItem[] = [
       en: 'Jan 2025 — Jul 2026',
     },
     current: false,
+    summary: {
+      es: 'Desarrollé la plataforma de datos en directo de Sportium con microservicios .NET, SignalR y Angular. Trabajé en la caché, la entrega con CI/CD y el soporte en producción.',
+      en: 'I built out Sportium’s live data platform with .NET microservices, SignalR and Angular. I worked on caching, CI/CD and production support.',
+    },
     description: [
       {
         es: 'Desarrollé y evolucioné la plataforma de datos en tiempo real de Sportium, encargada de distribuir información en vivo a sus webs de apuestas.',
@@ -86,6 +96,7 @@ export const experience: ExperienceItem[] = [
     ],
   },
   {
+    id: 'integra-full-stack',
     company: {
       es: 'Integra Tecnología · Zaragoza, España',
       en: 'Integra Tecnología · Zaragoza, Spain',
@@ -94,6 +105,10 @@ export const experience: ExperienceItem[] = [
     period: {
       es: 'Jul 2023 — Dic 2024',
       en: 'Jul 2023 — Dec 2024',
+    },
+    summary: {
+      es: 'Desarrollé aplicaciones móviles con .NET MAUI y webs con Angular y .NET. Implementé servicios en Azure Functions y gestioné publicaciones en App Store y Play Store.',
+      en: 'I built mobile apps with .NET MAUI and web apps with Angular and .NET. I implemented Azure Functions and managed releases to the App Store and Play Store.',
     },
     description: [
       {
@@ -121,6 +136,7 @@ export const experience: ExperienceItem[] = [
     ],
   },
   {
+    id: 'integra-practicas',
     company: {
       es: 'Integra Tecnología · Zaragoza, España',
       en: 'Integra Tecnología · Zaragoza, Spain',
@@ -132,6 +148,10 @@ export const experience: ExperienceItem[] = [
     period: {
       es: 'Mar 2023 — Jun 2023',
       en: 'Mar 2023 — Jun 2023',
+    },
+    summary: {
+      es: 'Desarrollé una aplicación de gestión de actividades con Angular y .NET, con importación de archivos, correo SMTP y autenticación por tokens.',
+      en: 'I worked on an activity management app with Angular and .NET, including file imports, SMTP email and token-based authentication.',
     },
     description: [
       {

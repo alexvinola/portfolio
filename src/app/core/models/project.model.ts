@@ -15,10 +15,12 @@ export interface ProjectDetailSection {
 }
 
 export interface ProjectItem {
+  id: string;
   name: string;
   tagline: Localized;
   description: Localized;
-  summary?: Localized;
+  summary: Localized;
+  contribution: Localized;
   status?: Localized;
   authorship?: Localized;
   sourcePrivate?: boolean;

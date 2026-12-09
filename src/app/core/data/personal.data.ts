@@ -6,9 +6,14 @@ export interface PersonalStat {
 }
 
 export const personal = {
+  siteUrl: 'https://alexvinola.com/',
   name: 'Alejandro Viñola',
   shortName: 'Alex Viñola',
   role: 'Senior Software Engineer',
+  profile: {
+    es: 'Trabajo en GenAI, arquitectura de software y desarrollo full stack con Java, .NET y Angular.',
+    en: 'I work on GenAI, software architecture and full-stack development with Java, .NET and Angular.',
+  } satisfies Localized,
   tagline: 'Java · C# · TypeScript · Angular · Spring Boot · IA',
   location: {
     es: 'Zaragoza, Aragón, España',

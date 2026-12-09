@@ -1,76 +1,88 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, inject } from '@angular/core';
-import { Header } from '../../layout/header/header';
-import { Footer } from '../../layout/footer/footer';
-import { Hero } from '../../sections/hero/hero';
-import { About } from '../../sections/about/about';
-import { Experience } from '../../sections/experience/experience';
-import { Skills } from '../../sections/skills/skills';
-import { Projects } from '../../sections/projects/projects';
-import { Focus } from '../../sections/focus/focus';
-import { Contact } from '../../sections/contact/contact';
+import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
+import { experience } from '../../core/data/experience.data';
+import { personal } from '../../core/data/personal.data';
+import { aiWorkflows, featuredProjects } from '../../core/data/projects.data';
+import { LocalizedPipe } from '../../core/pipes/localized.pipe';
+import { TranslatePipe } from '../../core/pipes/translate.pipe';
+import { I18nService } from '../../core/services/i18n.service';
 import { SeoService } from '../../core/services/seo.service';
-import { ScrollSpyService } from '../../core/services/scroll-spy.service';
-
-const SECTION_IDS = ['hero', 'about', 'experience', 'skills', 'projects', 'focus', 'contact'] as const;
+import { Footer } from '../../layout/footer/footer';
+import { Header } from '../../layout/header/header';
+import { About } from '../../sections/about/about';
+import { Contact } from '../../sections/contact/contact';
+import { Experience } from '../../sections/experience/experience';
+import { Focus } from '../../sections/focus/focus';
+import { Hero } from '../../sections/hero/hero';
+import { Projects } from '../../sections/projects/projects';
+import { Skills } from '../../sections/skills/skills';
 
 @Component({
   selector: 'app-home',
-  standalone: true,
-  imports: [Header, Footer, Hero, About, Experience, Skills, Projects, Focus, Contact],
+  imports: [
+    Header,
+    Footer,
+    Hero,
+    About,
+    Experience,
+    Projects,
+    Focus,
+    Skills,
+    Contact,
+    LocalizedPipe,
+    TranslatePipe,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <a href="#about" class="skip-link">Saltar al contenido</a>
+    <a href="#main" class="skip-link">{{ 'skip.content' | t }}</a>
     <app-header />
-    <main id="main">
+    <main id="main" class="page-width" tabindex="-1">
       <app-hero />
-      <app-about />
-      <app-experience />
-      <app-skills />
-      <app-projects />
-      <app-focus />
+      <div class="ledger" [style.--ledger-rows]="ledgerRows">
+        <section
+          appExperience
+          class="ledger-column"
+          id="experience"
+          aria-labelledby="experience-title"
+        ></section>
+        <section
+          appProjects
+          class="ledger-column"
+          id="projects"
+          aria-labelledby="projects-title"
+        ></section>
+      </div>
+      <div class="supplementary">
+        <details class="supplement">
+          <summary>{{ 'projects.more' | t }}</summary>
+          <p class="supplement-body">
+            <a class="text-link" [href]="aiWorkflows.url"
+              >{{ aiWorkflows.name }} <span aria-hidden="true">↗</span></a
+            >
+            {{ aiWorkflows.summary | loc }}
+          </p>
+        </details>
+        <app-about />
+        <app-focus />
+        <app-skills />
+      </div>
       <app-contact />
     </main>
     <app-footer />
   `,
-  styles: [`
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: auto;
-      width: 1px; height: 1px;
-      overflow: hidden;
-    }
-    .skip-link:focus {
-      position: fixed;
-      left: 1rem; top: 1rem;
-      width: auto; height: auto;
-      padding: 0.6rem 1rem;
-      background: var(--bg);
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      z-index: 200;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-    }
-  `],
 })
-export class Home implements AfterViewInit, OnDestroy {
-  private spy = inject(ScrollSpyService);
+export class Home {
+  protected readonly aiWorkflows = aiWorkflows;
+  protected readonly ledgerRows = 1 + Math.max(experience.length, featuredProjects.length);
 
   constructor() {
-    inject(SeoService).apply({
-      title: 'Alejandro Viñola — Senior Software Engineer · GenAI · Full Stack',
-      description:
-        'Portfolio de Alejandro Viñola. Senior Software Engineer especializado en GenAI y agentes de IA, con base full stack en Java, .NET y Angular.',
-      url: 'https://alexvinola.com',
+    const seo = inject(SeoService);
+    const i18n = inject(I18nService);
+    effect(() => {
+      seo.apply({
+        title: `${personal.name} — ${personal.role} · GenAI`,
+        description: `${personal.name} · ${personal.role}. ${personal.profile[i18n.lang()]}`,
+        url: personal.siteUrl,
+      });
     });
-  }
-
-  ngAfterViewInit(): void {
-    this.spy.init(SECTION_IDS);
-  }
-
-  ngOnDestroy(): void {
-    this.spy.dispose();
   }
 }
