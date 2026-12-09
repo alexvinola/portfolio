@@ -37,6 +37,7 @@ export const translations: Record<Lang, Dict> = {
 
     'profile.language.es': 'Español — Nativo',
     'profile.language.en': 'Inglés — B2 Avanzado',
+    'profile.language.en.detail': 'Inglés — B2 (MCER), competencia profesional',
 
     'experience.label': '02 — Experience',
     'experience.title': 'Experiencia profesional',
@@ -112,6 +113,7 @@ export const translations: Record<Lang, Dict> = {
 
     'profile.language.es': 'Spanish — Native',
     'profile.language.en': 'English — B2 Advanced',
+    'profile.language.en.detail': 'English — B2 (CEFR), professional working proficiency',
 
     'experience.label': '02 — Experience',
     'experience.title': 'Professional experience',

@@ -4,6 +4,7 @@ import { experience } from '../src/app/core/data/experience.data';
 import { defaultLang, translations } from '../src/app/core/data/i18n.data';
 import { personal } from '../src/app/core/data/personal.data';
 import { featuredProjects } from '../src/app/core/data/projects.data';
+import { technicalSkills } from '../src/app/core/data/skills.data';
 import { Localized, resolveLocalized } from '../src/app/core/models/localized.model';
 
 const output = '.generated/profile';
@@ -11,6 +12,8 @@ const labels = translations[defaultLang];
 const text = (value: Localized) => resolveLocalized(value, defaultLang);
 const link = (label: string, url: string) => `[${label}](${new URL(url, personal.siteUrl).href})`;
 const profile = `${personal.role} · ${text(personal.location)}.`;
+const currentRole = experience.find((item) => item.current);
+const fullProfile = `${text(currentRole?.role ?? personal.role)} · ${text(personal.location)}.`;
 
 const cvLink = link('CV (PDF)', personal.cvFile);
 const experienceLink = link(labels['nav.experience'], '#experience');
@@ -19,17 +22,31 @@ const contactLink = link(labels['nav.contact'], '#contact');
 const mainLinks = [cvLink, experienceLink, projectsLink, contactLink];
 
 const technologies = (items: readonly Localized[]) =>
-  `  - ${labels['projects.detail.stack']}: ${items.map(text).join(', ')}.`;
+  `- **${labels['projects.detail.stack']}** · ${items.map(text).join(', ')}.`;
 
-const experienceLines = experience.map((item) =>
-  [
-    `- ${link(text(item.role), `#${item.id}`)} · ${text(item.company)} · ${text(item.period)}.`,
-    `  - ${text(item.summary)}`,
-    technologies(item.technologies),
-  ].join('\n'),
-);
+const languages = [labels['profile.language.es'], labels['profile.language.en.detail']];
+const education = personal.education;
+const quickFacts = [
+  ...(currentRole
+    ? [
+        `- **Current role** · ${text(currentRole.role)} · ${text(currentRole.company)} · ${text(currentRole.period)}`,
+      ]
+    : []),
+  `- **Professional experience** · ${personal.professionalExperience.years} years (since ${text(personal.professionalExperience.since)})`,
+  `- **Location** · ${text(personal.location)} (${personal.timeZone})`,
+  `- **Languages** · ${languages.join(' · ')}`,
+  `- **Education** · ${text(education.degree)} · ${education.institution} · ${text(education.distinction)}`,
+];
 
-const projectLines = featuredProjects.map((project) => {
+const experienceLines = experience.flatMap((item) => [
+  `### ${link(text(item.role), `#${item.id}`)} · ${text(item.company)} · ${text(item.period)}`,
+  '',
+  ...item.description.map((detail) => `- ${text(detail)}`),
+  technologies(item.technologies),
+  '',
+]);
+
+const projectLines = featuredProjects.flatMap((project) => {
   const links = [];
   if (!project.sourcePrivate && project.links?.github)
     links.push(link(labels['projects.cta.code'], project.links.github));
@@ -39,37 +56,48 @@ const projectLines = featuredProjects.map((project) => {
   const screenshot = project.gallery?.[0];
   if (screenshot) links.push(link(labels['projects.cta.gallery'], screenshot.src));
   const context = project.context ? ` · ${text(project.context)}` : '';
-  const status = project.status ? ` ${text(project.status)}.` : '';
+  const year = project.year ? ` · ${project.year}` : '';
   return [
-    `- ${link(project.name, `#${project.id}`)}${context} · *${text(project.tagline)}*`,
-    `  - ${text(project.summary)} ${text(project.contribution)}${status}`,
+    `### ${link(project.name, `#${project.id}`)}${context}${year} · ${text(project.tagline)}`,
+    '',
+    `- ${text(project.summary)}`,
+    `- ${text(project.contribution)}`,
+    ...(project.status ? [`- **Status** · ${text(project.status)}.`] : []),
     technologies(project.technologies),
-    links.length ? `  - ${links.join(' · ')}` : '',
-  ]
-    .filter(Boolean)
-    .join('\n');
+    ...(links.length ? [`- **Links** · ${links.join(' · ')}`] : []),
+    '',
+  ];
 });
 
 const markdown = [
-  `# ${personal.name}`,
+  `# ${personal.fullName}`,
   '',
-  profile,
+  fullProfile,
   '',
-  text(personal.profile),
-  '',
-  text(personal.aiProfile),
-  '',
-  [labels['profile.language.es'], labels['profile.language.en']].join(' · '),
-  '',
+  ...personal.longProfile.flatMap((paragraph) => [text(paragraph), '']),
   mainLinks.join(' · '),
+  '',
+  '## Quick facts',
+  '',
+  ...quickFacts,
   '',
   `## ${labels['experience.title']}`,
   '',
   ...experienceLines,
+  '## Technical skills',
+  '',
+  ...technicalSkills.map(({ title, items }) => `- **${text(title)}** · ${items.join(', ')}.`),
   '',
   `## ${labels['nav.projects']}`,
   '',
   ...projectLines,
+  '## Education',
+  '',
+  `- **${text(education.degree)}** · ${education.institution}, ${education.location} · ${text(education.distinction)}`,
+  '',
+  '## Languages',
+  '',
+  ...languages.map((language) => `- ${language}`),
   '',
   `## ${labels['nav.contact']}`,
   '',

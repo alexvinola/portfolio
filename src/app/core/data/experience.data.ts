@@ -19,20 +19,28 @@ export const experience: ExperienceItem[] = [
     },
     description: [
       {
-        es: 'Trabajo en arquitectura de software, diseño técnico e implementación con Java, Spring Boot, Angular y Python. Actualmente colaboro con el Digital Hub de Ferrovial, donde participo en las decisiones de arquitectura y en el desarrollo de productos digitales con prácticas de ingeniería que integran la IA desde el diseño.',
-        en: 'I work on software architecture, technical design and implementation using Java, Spring Boot, Angular and Python. I currently collaborate with Ferrovial’s Digital Hub, contributing to architectural decisions and the development of digital products through AI-native engineering practices.',
+        es: 'Diseño e implemento productos digitales con Java, Spring Boot, Angular y Python, y contribuyo a las decisiones de arquitectura, diseño técnico e ingeniería.',
+        en: 'Design and implement digital products with Java, Spring Boot, Angular and Python, contributing to software architecture, technical design and engineering decisions.',
       },
       {
-        es: 'Diseño y desarrollo sistemas de agentes de IA con tool calling y Model Context Protocol (MCP). Defino marcos de evaluación, métricas y líneas base para comparar el comportamiento de los agentes entre versiones. Utilizo MLflow para experimentar y observar sus ejecuciones.',
-        en: 'I design and build agentic AI systems using tool calling and Model Context Protocol (MCP), defining evaluation frameworks, metrics and baselines to assess agent behavior across versions, with MLflow for experimentation and observability.',
+        es: 'Colaboro con el Digital Hub de Ferrovial en especificaciones de producto, decisiones de arquitectura y entrega de software con prácticas que integran la IA desde el diseño.',
+        en: "Work with Ferrovial's Digital Hub on product specifications, architectural decisions and software delivery through AI-native engineering practices.",
       },
       {
-        es: 'Trabajo con agentes autónomos de código y desarrollo guiado por especificaciones (SDD). Además de los proyectos de cliente, participo en iniciativas internas de IA en hiberus. Investigo y evalúo flujos de trabajo con agentes, técnicas de gestión de contexto, herramientas de ingeniería y metodologías para integrar la IA en el ciclo de desarrollo de software (SDLC).',
-        en: 'I work with autonomous coding agents and Spec-Driven Development (SDD). Alongside client projects, I contribute to internal AI initiatives at hiberus, researching and evaluating agentic workflows, context management, engineering tools and methodologies for integrating AI into the software development lifecycle (SDLC).',
+        es: 'Diseño y desarrollo sistemas de agentes de IA con tool calling, Model Context Protocol (MCP) y orquestación de agentes.',
+        en: 'Design and build agentic AI systems using tool calling, MCP and agent orchestration.',
       },
       {
-        es: 'Clientes: Cruz Roja y Ferrovial.',
-        en: 'Clients: Cruz Roja and Ferrovial.',
+        es: 'Defino marcos de evaluación, métricas y líneas base para comparar el comportamiento de los agentes entre versiones. Utilizo MLflow para trazas y experimentación.',
+        en: 'Define evaluation frameworks, metrics and baselines to assess agent behavior across versions, using MLflow for tracing and experimentation.',
+      },
+      {
+        es: 'Contribuyo a iniciativas internas de ingeniería con IA en hiberus. Evalúo agentes de código, técnicas de gestión de contexto y desarrollo guiado por especificaciones (SDD) para integrarlos en el ciclo de desarrollo de software (SDLC).',
+        en: 'Contribute to internal AI engineering initiatives at hiberus by evaluating coding agents, context management and Spec-Driven Development (SDD) for integration into the software development lifecycle (SDLC).',
+      },
+      {
+        es: 'Clientes · Ferrovial y Cruz Roja.',
+        en: 'Clients · Ferrovial and Cruz Roja.',
       },
     ],
     technologies: [
@@ -46,7 +54,7 @@ export const experience: ExperienceItem[] = [
       'MLflow',
       { es: 'Arquitectura Hexagonal', en: 'Hexagonal Architecture' },
       'Claude',
-      'Github Copilot',
+      'GitHub Copilot',
       'Kubernetes',
       'GIS',
       'SCRUM',
@@ -70,16 +78,16 @@ export const experience: ExperienceItem[] = [
     },
     description: [
       {
-        es: 'Desarrollé y evolucioné la plataforma de datos en tiempo real de Sportium, encargada de distribuir información en vivo a sus webs de apuestas.',
-        en: 'Built and evolved Sportium\'s real-time data platform, responsible for streaming live information to its betting websites.',
+        es: 'Desarrollé microservicios .NET que distribuían datos deportivos en vivo a las webs de Sportium. Usé SignalR y WebSockets para enviar las actualizaciones y varios niveles de caché para mantener baja la latencia.',
+        en: "Built .NET microservices that distributed live sports data to Sportium's sites, using SignalR and WebSockets to push updates and layered caching to keep response times low.",
       },
       {
-        es: 'Arquitectura distribuida en .NET con SignalR, WebSockets, Cloudflare y varios niveles de caché para lograr baja latencia, escalabilidad y alta disponibilidad.',
-        en: 'Distributed .NET architecture with SignalR, WebSockets, Cloudflare and multi-level caching for low latency, scalability and high availability.',
+        es: 'Desarrollé funcionalidades en Angular y entregué cambios mediante CI/CD. La arquitectura distribuida usaba Cloudflare para facilitar la escalabilidad y la alta disponibilidad.',
+        en: 'Developed Angular features and delivered changes through CI/CD. The distributed architecture used Cloudflare to support scalability and high availability.',
       },
       {
-        es: 'Nuevos microservicios y desarrollo frontend en Angular, cubriendo el ciclo completo con CI/CD y soporte de tercer nivel en producción.',
-        en: 'New microservices and Angular frontend work, covering the full lifecycle with CI/CD and third-level production support.',
+        es: 'Di soporte de tercer nivel (L3) a la plataforma en producción.',
+        en: 'Provided third-line (L3) support for the platform in production.',
       },
     ],
     technologies: [
@@ -88,6 +96,7 @@ export const experience: ExperienceItem[] = [
       'Angular',
       'SignalR',
       'WebSockets',
+      { es: 'Caché distribuida', en: 'Distributed caching' },
       'Cloudflare',
       { es: 'Microservicios', en: 'Microservices' },
       'CI/CD',
@@ -112,16 +121,16 @@ export const experience: ExperienceItem[] = [
     },
     description: [
       {
-        es: 'Desarrollé apps móviles con .NET MAUI y aplicaciones web con .NET MVC y Angular sobre backends en .NET 7.',
-        en: 'Built mobile apps with .NET MAUI and web apps with .NET MVC and Angular on top of .NET 7 backends.',
+        es: 'Desarrollé apps móviles con .NET MAUI y aplicaciones web con .NET MVC y Angular sobre backends en .NET 7. Gestioné las publicaciones en App Store y Play Store.',
+        en: 'Built mobile apps with .NET MAUI and web apps with .NET MVC and Angular on .NET 7 backends, and managed releases to the App Store and Play Store.',
       },
       {
-        es: 'Implementé servicios con Azure Functions y comunicación en tiempo real con SignalR.',
-        en: 'Implemented services with Azure Functions and real-time communication with SignalR.',
+        es: 'Implementé servicios en Azure Functions, integraciones REST con sistemas externos y comunicación en tiempo real con SignalR.',
+        en: 'Implemented Azure Functions services, REST API integrations with external systems and real-time communication with SignalR.',
       },
       {
-        es: 'Gestioné la publicación de apps en App Store y Play Store y participé en code reviews y prácticas de calidad.',
-        en: 'Managed app releases to the App Store and Play Store and took part in code reviews and quality practices.',
+        es: 'Participé en revisiones de código y prácticas de calidad y trabajé directamente con clientes.',
+        en: 'Took part in code reviews and quality practices, and worked directly with clients.',
       },
     ],
     technologies: [
@@ -132,7 +141,6 @@ export const experience: ExperienceItem[] = [
       'SignalR',
       'React Native',
       'jQuery',
-      { es: 'Relación con Clientes', en: 'Client Relations' },
     ],
   },
   {
