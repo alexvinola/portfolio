@@ -108,6 +108,8 @@ const markdown = [
     link('Hugging Face', personal.social.huggingface),
   ].join(' · '),
   '',
+  link(labels['footer.source'], personal.siteSourceUrl),
+  '',
 ].join('\n');
 
 const llms = [

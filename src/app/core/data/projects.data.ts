@@ -194,31 +194,6 @@ export const projects: ProjectItem[] = [
     featured: true,
     year: '2026',
   },
-  {
-    id: 'portfolio',
-    name: 'Portfolio',
-    tagline: {
-      es: 'Web personal en Angular + Tailwind',
-      en: 'Personal site in Angular + Tailwind',
-    },
-    summary: {
-      es: 'Perfil bilingüe con experiencia y proyectos accesibles desde el HTML inicial.',
-      en: 'A bilingual profile with experience and projects accessible from the initial HTML.',
-    },
-    contribution: {
-      es: 'Migré la web de Next.js a Angular y Tailwind, con prerender y un perfil Markdown generado desde los mismos datos.',
-      en: 'I migrated the site from Next.js to Angular and Tailwind, with prerendering and a Markdown profile generated from the same data.',
-    },
-    description: {
-      es: 'Este mismo portfolio, construido con Angular moderno, Tailwind v4, SSR/prerender y un modelo de contenido tipado para mantenerlo fácil de editar. Migrado desde una versión anterior en React Next.js.',
-      en: 'This very portfolio, built with modern Angular, Tailwind v4, SSR/prerender and a typed content model that keeps it easy to edit. Migrated from a previous version in React Next.js.',
-    },
-    technologies: ['Angular', 'TypeScript', 'Tailwind CSS', 'SSR', 'AWS'],
-    category: 'web',
-    links: { github: 'https://github.com/alexvinola/portfolio', demo: 'https://alexvinola.com' },
-    featured: true,
-    year: '2026',
-  },
 ];
 
 export const featuredProjects = projects.filter((project) => project.featured);
