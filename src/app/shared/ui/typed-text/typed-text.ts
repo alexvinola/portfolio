@@ -10,30 +10,17 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { TranslatePipe } from '../../../core/pipes/translate.pipe';
-
 @Component({
   selector: 'app-typed-text',
-  imports: [TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span class="sr-only">{{ words[0] }}</span>
     <span class="role-word" aria-hidden="true">
-      {{ displayed() }}
+      <span class="role-text">{{ displayed() }}</span>
       @if (running()) {
         <span class="cursor-line"></span>
       }
     </span>
-    @if (available()) {
-      <button
-        class="role-animation-toggle"
-        type="button"
-        [attr.aria-label]="(running() ? 'hero.roles.pause' : 'hero.roles.resume') | t"
-        (click)="toggle()"
-      >
-        <span aria-hidden="true">{{ running() ? 'Ⅱ' : '▷' }}</span>
-      </button>
-    }
   `,
 })
 export class TypedText implements OnInit, OnDestroy {
@@ -45,7 +32,6 @@ export class TypedText implements OnInit, OnDestroy {
   private readonly zone = inject(NgZone);
   private readonly cdr = inject(ChangeDetectorRef);
   protected displayed = signal('');
-  protected readonly available = signal(false);
   protected readonly running = signal(false);
   private motion?: MediaQueryList;
   private idx = 0;
@@ -69,39 +55,21 @@ export class TypedText implements OnInit, OnDestroy {
     clearTimeout(this.timer);
   }
 
-  protected toggle(): void {
-    if (this.running()) {
-      this.stop();
-      this.deleting = false;
-      this.displayed.set(this.words[this.idx] ?? '');
-    } else {
-      this.start();
-    }
-  }
-
   private readonly syncMotion = (): void => {
-    const available = !this.motion?.matches && this.words.length > 1;
-    this.available.set(available);
-    if (available) {
-      this.start();
-    } else {
-      this.stop();
-      this.idx = 0;
-      this.deleting = false;
-      this.displayed.set(this.words[0] ?? '');
+    if (!this.motion?.matches && this.words.length > 1) {
+      if (!this.running()) {
+        this.running.set(true);
+        this.zone.runOutsideAngular(() => this.tick());
+      }
+      return;
     }
-  };
 
-  private start(): void {
-    if (!this.available() || this.running()) return;
-    this.running.set(true);
-    this.zone.runOutsideAngular(() => this.tick());
-  }
-
-  private stop(): void {
     clearTimeout(this.timer);
     this.running.set(false);
-  }
+    this.idx = 0;
+    this.deleting = false;
+    this.displayed.set(this.words[0] ?? '');
+  };
 
   private render(value: string): void {
     this.displayed.set(value);
