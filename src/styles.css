@@ -101,13 +101,17 @@ summary {
   align-items: center;
   justify-self: start;
   min-height: 2.75rem;
-  color: var(--accent);
+  color: var(--ink);
   font: 700 1rem/1 var(--font-mono);
   letter-spacing: 0.05em;
 }
 
 .brand:hover {
-  color: var(--ink);
+  color: var(--accent);
+}
+
+.brand span {
+  color: var(--accent);
 }
 
 .site-nav {
@@ -236,6 +240,10 @@ app-typed-text {
   margin-block-start: 0.45rem;
   color: var(--muted);
   font-size: clamp(1rem, 1.5vw, 1.2rem);
+}
+
+.profile-summary + .profile-summary {
+  margin-block-start: 0.6rem;
 }
 
 .profile-languages {

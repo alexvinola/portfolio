@@ -17,6 +17,7 @@ import { TypedText } from '../../shared/ui/typed-text/typed-text';
       <div id="about">
         <p class="profile-role"><app-typed-text [words]="profile.typedRoles" /></p>
         <p class="profile-summary">{{ profile.profile | loc }}</p>
+        <p class="profile-summary">{{ profile.aiProfile | loc }}</p>
         <ul class="profile-languages">
           <li>{{ 'profile.language.es' | t }}</li>
           <li>{{ 'profile.language.en' | t }}</li>

@@ -10,18 +10,23 @@ const output = '.generated/profile';
 const labels = translations[defaultLang];
 const text = (value: Localized) => resolveLocalized(value, defaultLang);
 const link = (label: string, url: string) => `[${label}](${new URL(url, personal.siteUrl).href})`;
-const profile = `${personal.role} · ${text(personal.location)}. ${text(personal.profile)}`;
+const profile = `${personal.role} · ${text(personal.location)}.`;
 
-const mainLinks = [
-  link('CV (PDF)', personal.cvFile),
-  link(labels['nav.experience'], '#experience'),
-  link(labels['nav.projects'], '#projects'),
-  link(labels['nav.contact'], '#contact'),
-];
+const cvLink = link('CV (PDF)', personal.cvFile);
+const experienceLink = link(labels['nav.experience'], '#experience');
+const projectsLink = link(labels['nav.projects'], '#projects');
+const contactLink = link(labels['nav.contact'], '#contact');
+const mainLinks = [cvLink, experienceLink, projectsLink, contactLink];
 
-const experienceLines = experience.map(
-  (item) =>
-    `- ${link(text(item.role), `#${item.id}`)} · ${text(item.company)} · ${text(item.period)}. ${text(item.summary)}`,
+const technologies = (items: readonly Localized[]) =>
+  `  - ${labels['projects.detail.stack']}: ${items.map(text).join(', ')}.`;
+
+const experienceLines = experience.map((item) =>
+  [
+    `- ${link(text(item.role), `#${item.id}`)} · ${text(item.company)} · ${text(item.period)}.`,
+    `  - ${text(item.summary)}`,
+    technologies(item.technologies),
+  ].join('\n'),
 );
 
 const projectLines = featuredProjects.map((project) => {
@@ -34,19 +39,25 @@ const projectLines = featuredProjects.map((project) => {
   const screenshot = project.gallery?.[0];
   if (screenshot) links.push(link(labels['projects.cta.gallery'], screenshot.src));
   const context = project.context ? ` · ${text(project.context)}` : '';
+  const status = project.status ? ` ${text(project.status)}.` : '';
   return [
-    `- ${link(project.name, `#${project.id}`)}${context} · *${text(project.tagline)}*\n  ${text(project.summary)} ${text(project.contribution)}`,
-    project.status ? text(project.status) + '.' : '',
-    links.join(' · '),
+    `- ${link(project.name, `#${project.id}`)}${context} · *${text(project.tagline)}*`,
+    `  - ${text(project.summary)} ${text(project.contribution)}${status}`,
+    technologies(project.technologies),
+    links.length ? `  - ${links.join(' · ')}` : '',
   ]
     .filter(Boolean)
-    .join(' ');
+    .join('\n');
 });
 
 const markdown = [
   `# ${personal.name}`,
   '',
   profile,
+  '',
+  text(personal.profile),
+  '',
+  text(personal.aiProfile),
   '',
   [labels['profile.language.es'], labels['profile.language.en']].join(' · '),
   '',
@@ -74,13 +85,19 @@ const markdown = [
 const llms = [
   `# ${personal.name}`,
   '',
-  `> ${profile}`,
+  `> ${profile} ${text(personal.aiProfile)}`,
   '',
-  '## Portfolio',
+  '## Start here',
   '',
-  `- ${link(labels['profile.markdown'], '/index.md')}: profile, experience and selected projects.`,
+  `- ${link(labels['profile.markdown'], '/index.md')}: professional profile, technologies by role and project, and links to repositories and demos.`,
+  `- ${cvLink}: curriculum vitae in PDF.`,
+  '',
+  '## Portfolio sections',
+  '',
+  `- ${experienceLink}: employers, roles and dates.`,
+  `- ${projectsLink}: personal and team projects, with code and demos where available.`,
+  `- ${contactLink}: email and public profiles.`,
   `- ${link('Homepage', '/')}: complete portfolio in English and Spanish.`,
-  ...mainLinks.map((item) => `- ${item}`),
   '',
 ].join('\n');
 
