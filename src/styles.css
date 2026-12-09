@@ -252,18 +252,44 @@ app-typed-text {
   display: block;
 }
 
-.role-word {
+.role-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.role-word,
+.role-measure {
+  grid-area: 1 / 1;
+  align-self: start;
   display: flex;
   align-items: center;
   gap: 0.18em;
-  min-block-size: 2rem;
+  min-block-size: max(2rem, 1lh);
+}
+
+.role-measure {
+  visibility: hidden;
+}
+
+.role-measure::after {
+  content: '';
+}
+
+.cursor-line,
+.role-measure::after {
+  flex: none;
+  inline-size: 2px;
 }
 
 .cursor-line {
-  flex: none;
-  inline-size: 2px;
   block-size: 0.76em;
   background: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .role-measure {
+    display: none;
+  }
 }
 
 .profile-summary {

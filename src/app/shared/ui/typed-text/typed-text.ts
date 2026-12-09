@@ -15,10 +15,15 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span class="sr-only">{{ words[0] }}</span>
-    <span class="role-word" aria-hidden="true">
-      <span class="role-text">{{ displayed() }}</span>
-      @if (running()) {
-        <span class="cursor-line"></span>
+    <span class="role-stack" aria-hidden="true">
+      <span class="role-word">
+        <span class="role-text">{{ displayed() }}</span>
+        @if (running()) {
+          <span class="cursor-line"></span>
+        }
+      </span>
+      @for (word of words; track $index) {
+        <span class="role-measure"><span>{{ word }}</span></span>
       }
     </span>
   `,
