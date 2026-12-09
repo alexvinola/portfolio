@@ -14,6 +14,9 @@ const link = (label: string, url: string) => `[${label}](${new URL(url, personal
 const profile = `${personal.role} · ${text(personal.location)}.`;
 const currentRole = experience.find((item) => item.current);
 const fullProfile = `${text(currentRole?.role ?? personal.role)} · ${text(personal.location)}.`;
+const { duration, since } = personal.professionalExperience;
+const experienceStart = text(since);
+const relocation = `${text(personal.relocation.label)} (${personal.relocation.regions.join(', ')})`;
 
 const cvLink = link('CV (PDF)', personal.cvFile);
 const experienceLink = link(labels['nav.experience'], '#experience');
@@ -32,8 +35,9 @@ const quickFacts = [
         `- **Current role** · ${text(currentRole.role)} · ${text(currentRole.company)} · ${text(currentRole.period)}`,
       ]
     : []),
-  `- **Professional experience** · ${personal.professionalExperience.years} years (since ${text(personal.professionalExperience.since)})`,
+  `- **Professional experience** · ${duration} (since ${experienceStart})`,
   `- **Location** · ${text(personal.location)} (${personal.timeZone})`,
+  `- **Relocation** · ${relocation}`,
   `- **Languages** · ${languages.join(' · ')}`,
   `- **Education** · ${text(education.degree)} · ${education.institution} · ${text(education.distinction)}`,
 ];
