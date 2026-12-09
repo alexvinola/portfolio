@@ -402,6 +402,19 @@ app-typed-text {
   border-block-start: 0;
 }
 
+.employer-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.8rem;
+  padding: 0.95rem var(--index-inset);
+}
+
+.employer-heading h3 {
+  font-size: 1.075rem;
+  font-weight: 650;
+}
+
 .entry-meta {
   display: flex;
   align-items: center;
@@ -418,7 +431,7 @@ app-typed-text {
   color: var(--accent);
 }
 
-.ledger-entry h3 {
+.ledger-entry :is(h3, h4) {
   font-size: clamp(1.25rem, 2.15vw, 1.55rem);
   font-weight: 650;
   letter-spacing: -0.027em;

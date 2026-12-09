@@ -1,109 +1,107 @@
-import { ExperienceItem } from '../models/experience.model';
+import { EmployerExperience, ExperienceItem } from '../models/experience.model';
+
+export const hiberus: EmployerExperience = {
+  company: 'hiberus',
+  location: { es: 'Zaragoza, España', en: 'Zaragoza, Spain' },
+  period: { es: 'Ene 2025 — Actualidad', en: 'Jan 2025 — Present' },
+  roles: [
+    {
+      id: 'hiberus-genai',
+      project: { es: 'Proyecto Ferrovial', en: 'Ferrovial project' },
+      role: 'Senior Software Engineer — AI Engineering & Architecture',
+      period: {
+        es: 'Jul 2026 — Actualidad',
+        en: 'Jul 2026 — Present',
+      },
+      current: true,
+      summary: {
+        es: 'Diseño y desarrollo productos digitales para el Digital Hub de Ferrovial con Java, Spring Boot, Angular y Python, con responsabilidad sobre el diseño técnico y las decisiones de arquitectura. Lidero las iniciativas de desarrollo asistido por IA en hiberus y construyo sistemas agénticos con tool calling y MCP, evaluados con MLflow.',
+        en: "I design and build digital products for Ferrovial's Digital Hub with Java, Spring Boot, Angular and Python, owning technical design and architectural decisions. I lead hiberus' AI-assisted development initiatives and build agentic systems with tool calling and MCP, evaluated with MLflow.",
+      },
+      description: [
+        {
+          es: 'Me responsabilizo del diseño técnico y de las decisiones de arquitectura de los productos digitales del Digital Hub de Ferrovial, desarrollados con Java, Spring Boot y Angular siguiendo una arquitectura hexagonal.',
+          en: "Own technical design and architectural decisions for digital products in Ferrovial's Digital Hub, built with Java, Spring Boot and Angular following hexagonal architecture.",
+        },
+        {
+          es: 'Lidero las iniciativas internas de desarrollo asistido por IA en hiberus, incluidas las prácticas de desarrollo guiado por especificaciones (SDD), el uso de agentes autónomos de código, la ingeniería de contexto y la integración de la IA en el ciclo de desarrollo de software (SDLC).',
+          en: "Lead hiberus' internal AI-assisted development initiatives: Spec-Driven Development, autonomous coding agents, context engineering and integrating AI into the SDLC.",
+        },
+        {
+          es: 'Cogestiono la colaboración de hiberus con Anthropic (Claude) y acompaño a los ingenieros de mi departamento en el paso de un uso puntual de la IA a un desarrollo que parte de las especificaciones y se guía por la arquitectura.',
+          en: "Co-manage hiberus' partnership with Anthropic (Claude) and coach engineers in my department on moving from ad-hoc AI usage to spec-first, architecture-driven development.",
+        },
+        {
+          es: 'Diseño y desarrollo sistemas agénticos con tool calling, MCP y orquestación de agentes, con métricas de evaluación y líneas base en MLflow.',
+          en: 'Design and build agentic AI systems with tool calling, MCP and agent orchestration, with evaluation metrics and baselines in MLflow.',
+        },
+        {
+          es: 'Clientes · Ferrovial y Cruz Roja.',
+          en: 'Clients · Ferrovial and Cruz Roja.',
+        },
+      ],
+      technologies: [
+        'Python',
+        'Java',
+        'Spring Boot',
+        'Angular',
+        'GenAI',
+        { es: 'Agentes LLM', en: 'LLM Agents' },
+        'MCP',
+        'MLflow',
+        { es: 'Arquitectura Hexagonal', en: 'Hexagonal Architecture' },
+        'Claude',
+        'GitHub Copilot',
+        'Kubernetes',
+        'GIS',
+        'SCRUM',
+      ],
+    },
+    {
+      id: 'sportium',
+      project: { es: 'Proyecto Sportium', en: 'Sportium project' },
+      role: 'Full Stack Software Engineer',
+      period: {
+        es: 'Ene 2025 — Jul 2026',
+        en: 'Jan 2025 — Jul 2026',
+      },
+      current: false,
+      summary: {
+        es: 'Desarrollé la plataforma de datos en directo de Sportium con microservicios .NET, SignalR y Angular. Trabajé en la caché, la entrega con CI/CD y el soporte en producción.',
+        en: 'I built out Sportium’s live data platform with .NET microservices, SignalR and Angular. I worked on caching, CI/CD and production support.',
+      },
+      description: [
+        {
+          es: 'Desarrollé microservicios .NET que distribuían datos deportivos en vivo a las webs de apuestas de Sportium. Usé SignalR y WebSockets para enviar las actualizaciones y varios niveles de caché para mantener baja la latencia.',
+          en: "Built .NET microservices that distributed live sports data to Sportium's betting sites, using SignalR and WebSockets to push updates and layered caching to keep response times low.",
+        },
+        {
+          es: 'Desarrollé funcionalidades en Angular y entregué cambios mediante CI/CD. La arquitectura distribuida usaba Cloudflare para facilitar la escalabilidad y la alta disponibilidad.',
+          en: 'Developed Angular features and delivered changes through CI/CD. The distributed architecture used Cloudflare to support scalability and high availability.',
+        },
+        {
+          es: 'Di soporte de tercer nivel (L3) a la plataforma en producción.',
+          en: 'Provided third-line (L3) support for the platform in production.',
+        },
+      ],
+      technologies: [
+        '.NET',
+        'C#',
+        'Angular',
+        'SignalR',
+        'WebSockets',
+        { es: 'Caché distribuida', en: 'Distributed caching' },
+        'Cloudflare',
+        { es: 'Microservicios', en: 'Microservices' },
+        'CI/CD',
+        'TypeScript',
+        'SCRUM',
+      ],
+    },
+  ],
+};
 
 export const experience: ExperienceItem[] = [
-  {
-    id: 'hiberus-genai',
-    company: {
-      es: 'hiberus · Zaragoza, España',
-      en: 'hiberus · Zaragoza, Spain',
-    },
-    role: 'Senior Software Engineer — AI Engineering & Architecture',
-    period: {
-      es: 'Jul 2026 — Actualidad',
-      en: 'Jul 2026 — Present',
-    },
-    current: true,
-    summary: {
-      es: 'Colaboro con el Digital Hub de Ferrovial en arquitectura y desarrollo de productos digitales. Diseño agentes con tool calling y MCP, defino métricas y líneas base para evaluarlos con MLflow e investigo cómo integrar la IA en el ciclo de desarrollo de hiberus.',
-      en: 'I work with Ferrovial’s Digital Hub on software architecture and digital products. I build agents with tool calling and MCP, define metrics and baselines to evaluate them with MLflow, and explore how to integrate AI into the development lifecycle at hiberus.',
-    },
-    description: [
-      {
-        es: 'Diseño e implemento productos digitales con Java, Spring Boot, Angular y Python, y contribuyo a las decisiones de arquitectura, diseño técnico e ingeniería.',
-        en: 'Design and implement digital products with Java, Spring Boot, Angular and Python, contributing to software architecture, technical design and engineering decisions.',
-      },
-      {
-        es: 'Colaboro con el Digital Hub de Ferrovial en especificaciones de producto, decisiones de arquitectura y entrega de software con prácticas que integran la IA desde el diseño.',
-        en: "Work with Ferrovial's Digital Hub on product specifications, architectural decisions and software delivery through AI-native engineering practices.",
-      },
-      {
-        es: 'Diseño y desarrollo sistemas de agentes de IA con tool calling, Model Context Protocol (MCP) y orquestación de agentes.',
-        en: 'Design and build agentic AI systems using tool calling, MCP and agent orchestration.',
-      },
-      {
-        es: 'Defino marcos de evaluación, métricas y líneas base para comparar el comportamiento de los agentes entre versiones. Utilizo MLflow para trazas y experimentación.',
-        en: 'Define evaluation frameworks, metrics and baselines to assess agent behavior across versions, using MLflow for tracing and experimentation.',
-      },
-      {
-        es: 'Contribuyo a iniciativas internas de ingeniería con IA en hiberus. Trabajo con agentes autónomos de código y desarrollo guiado por especificaciones (SDD). Investigo y evalúo flujos de trabajo con agentes, técnicas de gestión de contexto y herramientas y metodologías para integrar la IA en el ciclo de desarrollo de software (SDLC).',
-        en: 'Contribute to internal AI engineering initiatives at hiberus. Work with autonomous coding agents and Spec-Driven Development (SDD). Research and evaluate agent workflows, context management techniques, and engineering tools and methods for integrating AI into the software development lifecycle (SDLC).',
-      },
-      {
-        es: 'Clientes · Ferrovial y Cruz Roja.',
-        en: 'Clients · Ferrovial and Cruz Roja.',
-      },
-    ],
-    technologies: [
-      'Python',
-      'Java',
-      'Spring Boot',
-      'Angular',
-      'GenAI',
-      { es: 'Agentes LLM', en: 'LLM Agents' },
-      'MCP',
-      'MLflow',
-      { es: 'Arquitectura Hexagonal', en: 'Hexagonal Architecture' },
-      'Claude',
-      'GitHub Copilot',
-      'Kubernetes',
-      'GIS',
-      'SCRUM',
-    ],
-  },
-  {
-    id: 'sportium',
-    company: {
-      es: 'Hiberus · Zaragoza, España',
-      en: 'Hiberus · Zaragoza, Spain',
-    },
-    role: 'Full Stack Software Engineer — Sportium',
-    period: {
-      es: 'Ene 2025 — Jul 2026',
-      en: 'Jan 2025 — Jul 2026',
-    },
-    current: false,
-    summary: {
-      es: 'Desarrollé la plataforma de datos en directo de Sportium con microservicios .NET, SignalR y Angular. Trabajé en la caché, la entrega con CI/CD y el soporte en producción.',
-      en: 'I built out Sportium’s live data platform with .NET microservices, SignalR and Angular. I worked on caching, CI/CD and production support.',
-    },
-    description: [
-      {
-        es: 'Desarrollé microservicios .NET que distribuían datos deportivos en vivo a las webs de apuestas de Sportium. Usé SignalR y WebSockets para enviar las actualizaciones y varios niveles de caché para mantener baja la latencia.',
-        en: "Built .NET microservices that distributed live sports data to Sportium's betting sites, using SignalR and WebSockets to push updates and layered caching to keep response times low.",
-      },
-      {
-        es: 'Desarrollé funcionalidades en Angular y entregué cambios mediante CI/CD. La arquitectura distribuida usaba Cloudflare para facilitar la escalabilidad y la alta disponibilidad.',
-        en: 'Developed Angular features and delivered changes through CI/CD. The distributed architecture used Cloudflare to support scalability and high availability.',
-      },
-      {
-        es: 'Di soporte de tercer nivel (L3) a la plataforma en producción.',
-        en: 'Provided third-line (L3) support for the platform in production.',
-      },
-    ],
-    technologies: [
-      '.NET',
-      'C#',
-      'Angular',
-      'SignalR',
-      'WebSockets',
-      { es: 'Caché distribuida', en: 'Distributed caching' },
-      'Cloudflare',
-      { es: 'Microservicios', en: 'Microservices' },
-      'CI/CD',
-      'TypeScript',
-      'SCRUM',
-    ],
-  },
   {
     id: 'integra-full-stack',
     company: {

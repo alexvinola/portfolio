@@ -1,17 +1,18 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { experience } from '../src/app/core/data/experience.data';
+import { experience, hiberus } from '../src/app/core/data/experience.data';
 import { defaultLang, translations } from '../src/app/core/data/i18n.data';
 import { personal } from '../src/app/core/data/personal.data';
 import { featuredProjects } from '../src/app/core/data/projects.data';
 import { technicalSkills } from '../src/app/core/data/skills.data';
+import { ExperienceRole } from '../src/app/core/models/experience.model';
 import { Localized, resolveLocalized } from '../src/app/core/models/localized.model';
 
 const output = '.generated/profile';
 const labels = translations[defaultLang];
 const text = (value: Localized) => resolveLocalized(value, defaultLang);
 const link = (label: string, url: string) => `[${label}](${new URL(url, personal.siteUrl).href})`;
-const currentRole = experience.find((item) => item.current);
+const currentRole = hiberus.roles.find((item) => item.current);
 const roleTitle = text(currentRole?.role ?? personal.role);
 const fullProfile = `${roleTitle} · ${text(personal.location)}.`;
 const { duration, since } = personal.professionalExperience;
@@ -32,7 +33,7 @@ const education = personal.education;
 const quickFacts = [
   ...(currentRole
     ? [
-        `- **Current role** · ${text(currentRole.role)} · ${text(currentRole.company)} · ${text(currentRole.period)}`,
+        `- **Current role** · ${roleTitle} · ${hiberus.company} · ${text(currentRole.project)} · ${text(currentRole.period)}`,
       ]
     : []),
   `- **Professional experience** · ${duration} (since ${experienceStart})`,
@@ -42,13 +43,28 @@ const quickFacts = [
   `- **Education** · ${text(education.degree)} · ${education.institution} · ${text(education.distinction)}`,
 ];
 
-const experienceLines = experience.flatMap((item) => [
-  `### ${link(text(item.role), `#${item.id}`)} · ${text(item.company)} · ${text(item.period)}`,
-  '',
+const roleDetails = (item: ExperienceRole) => [
   ...item.description.map((detail) => `- ${text(detail)}`),
   technologies(item.technologies),
   '',
-]);
+];
+
+const experienceLines = [
+  `### ${hiberus.company} · ${text(hiberus.location)} · ${text(hiberus.period)}`,
+  '',
+  ...hiberus.roles.flatMap((item) => [
+    `#### ${link(text(item.role), `#${item.id}`)} · ${text(item.project)} · ${text(item.period)}`,
+    '',
+    text(item.summary),
+    '',
+    ...roleDetails(item),
+  ]),
+  ...experience.flatMap((item) => [
+    `### ${link(text(item.role), `#${item.id}`)} · ${text(item.company)} · ${text(item.period)}`,
+    '',
+    ...roleDetails(item),
+  ]),
+];
 
 const projectLines = featuredProjects.flatMap((project) => {
   const links = [];
@@ -117,15 +133,16 @@ const markdown = [
 ].join('\n');
 
 const llmsLocation = 'Zaragoza, Spain';
+const currentProject = currentRole ? `, ${text(currentRole.project)}` : '';
 const llms = [
   `# ${personal.fullName}`,
   '',
-  `> ${roleTitle} at hiberus (${llmsLocation}). ${duration} of professional experience (since ${experienceStart}) building distributed systems and full-stack applications with Java/Spring Boot, C#/.NET, Python and Angular. In GenAI, designs agentic systems with tool calling and MCP, and evaluates them with MLflow.`,
+  `> ${personal.role} at ${hiberus.company}${currentProject} (${llmsLocation}). ${duration} of professional experience (since ${experienceStart}) building distributed systems and full-stack applications with Java/Spring Boot, C#/.NET, Python and Angular. In GenAI, designs agentic systems with tool calling and MCP, and evaluates them with MLflow.`,
   '',
   `- Location: ${llmsLocation} (${personal.timeZone}). ${relocation}.`,
   '- Languages: Spanish (native), English (B2, professional working proficiency).',
-  "- Highlights: First prize at NASA Space Apps Challenge Zaragoza 2026 (PULSAR); L3 production support for Sportium's real-time sports data platform; open-source Go CLI (Stemma).",
-  `- Contact: ${personal.email}`,
+  "- Highlights: First prize at NASA Space Apps Challenge Zaragoza 2026 (PULSAR); L3 production support for Sportium's real-time sports data platform; Stemma CLI, an open-source Go tool.",
+  `- Contact: ${personal.email} · ${link('LinkedIn', personal.social.linkedin)} · ${link('GitHub', personal.social.github)}`,
   '',
   '## Start here',
   '',
