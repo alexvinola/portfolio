@@ -5,9 +5,14 @@ export interface PersonalStat {
   label: Localized;
 }
 
+const givenName = 'Alejandro';
+const familyName = 'Viñola';
+
 export const personal = {
   siteUrl: 'https://alexvinola.com/',
-  name: 'Alejandro Viñola',
+  name: `${givenName} ${familyName}`,
+  givenName,
+  familyName,
   shortName: 'Alex Viñola',
   role: 'Senior Software Engineer',
   profile: {

@@ -12,19 +12,19 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
         <h2 id="contact-title">{{ 'nav.contact' | t }}</h2>
         <a class="contact-email" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
       </div>
-      <ul class="flex flex-wrap items-center gap-2">
+      <ul class="flex flex-wrap items-center gap-x-6 gap-y-2">
         <li>
-          <a class="square-control" [href]="profile.social.linkedin"
+          <a class="text-link" [href]="profile.social.linkedin"
             >LinkedIn <span aria-hidden="true">↗</span></a
           >
         </li>
         <li>
-          <a class="square-control" [href]="profile.social.github"
+          <a class="text-link" [href]="profile.social.github"
             >GitHub <span aria-hidden="true">↗</span></a
           >
         </li>
         <li>
-          <a class="square-control" [href]="profile.social.huggingface"
+          <a class="text-link" [href]="profile.social.huggingface"
             >Hugging Face <span aria-hidden="true">↗</span></a
           >
         </li>

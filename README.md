@@ -33,7 +33,7 @@ Decidí rehacer este portfolio como oportunidad para:
 
 - **Portada editorial** con filas compartidas para experiencia y proyectos en escritorio y secciones apiladas en móvil.
 - **Tema claro y oscuro** con preferencia persistida en `localStorage`.
-- **Tipografías del sistema** para títulos sans serif y etiquetas monoespaciadas.
+- **Space Grotesk y JetBrains Mono**, las tipografías del portfolio original.
 
 ## 📈 Aprendizajes y mejoras clave
 

@@ -10,26 +10,21 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
   template: `
     <section id="hero" class="masthead" aria-labelledby="profile-name">
       <p class="meta-label masthead-location">{{ profile.location | loc }}</p>
-      <h1 id="profile-name">{{ profile.name }}</h1>
-      <div class="masthead-body">
-        <div>
-          <p class="profile-role">{{ profile.role }}</p>
-          <p class="profile-summary">{{ profile.profile | loc }}</p>
-          <div class="hero-actions flex flex-wrap items-center gap-3">
-            <a class="square-control primary-control" href="#contact">
-              {{ 'hero.cta.contact' | t }} <span aria-hidden="true">↓</span>
-            </a>
-            <a class="square-control" [href]="profile.cvFile" [attr.aria-label]="'nav.cv' | t">
-              {{ 'hero.cta.cv' | t }} <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-        <aside class="markdown-card">
-          <a class="markdown-link" href="/index.md">
-            {{ 'profile.markdown' | t }} <span aria-hidden="true">↗</span>
-          </a>
-          <p>{{ 'profile.markdown.note' | t }}</p>
-        </aside>
+      <h1 id="profile-name">
+        {{ profile.givenName }} <span>{{ profile.familyName }}</span>
+      </h1>
+      <p class="profile-role">{{ profile.role }}</p>
+      <p class="profile-summary">{{ profile.profile | loc }}</p>
+      <div class="hero-actions flex flex-wrap items-center">
+        <a class="hero-action primary-action" href="#contact">
+          {{ 'hero.cta.contact' | t }} <span aria-hidden="true">↓</span>
+        </a>
+        <a class="hero-action cv-action" [href]="profile.cvFile" [attr.aria-label]="'nav.cv' | t">
+          {{ 'hero.cta.cv' | t }} <span aria-hidden="true">↗</span>
+        </a>
+        <a class="text-link markdown-link" href="/index.md">
+          {{ 'profile.markdown' | t }} <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
   `,
