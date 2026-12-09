@@ -454,6 +454,43 @@ a.text-link,
   text-transform: none;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :where(.site-nav a, .language-switch button, .theme-toggle, .text-link) {
+    transition: color 150ms ease-out;
+  }
+
+  .hero-action {
+    transition:
+      background-color 150ms ease-out,
+      border-color 150ms ease-out,
+      color 150ms ease-out;
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+    :where(.ledger-heading h2, .ledger-entry h3, .contact-panel h2) {
+      animation: section-enter 1ms ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    @keyframes section-enter {
+      from {
+        opacity: 0.8;
+        translate: 0 0.375rem;
+      }
+
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+  }
+}
+
 @media (max-width: 42rem) {
   .header-layout {
     grid-template-columns: minmax(0, 1fr) auto;
