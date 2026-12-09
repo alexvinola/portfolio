@@ -194,6 +194,46 @@ export const projects: ProjectItem[] = [
     featured: true,
     year: '2026',
   },
+  {
+    id: 'noumordevs',
+    name: 'NoumorDevs',
+    tagline: {
+      es: 'Base de conocimiento sobre ingeniería de software con IA',
+      en: 'A knowledge base for software engineering with AI',
+    },
+    summary: {
+      es: 'Reúne guías, casos y referencias para diseñar software, incorporar IA y elegir modelos según el caso de uso.',
+      en: 'Brings together guides, case studies and references for designing software, integrating AI and choosing models for specific use cases.',
+    },
+    contribution: {
+      es: 'Rediseñé la web y organicé el contenido en un atlas bilingüe con buscador. Publiqué un índice en Markdown y un servidor MCP de solo lectura para que los asistentes consulten el catálogo.',
+      en: 'I redesigned the site and organized its content into a searchable bilingual atlas. I published a Markdown index and a read-only MCP server so assistants can consult the catalog.',
+    },
+    description: {
+      es: 'NoumorDevs conecta arquitectura de software, desarrollo guiado por especificaciones y diseño de sistemas de IA. Cada tema enlaza conceptos con ejemplos y decisiones para ayudar a elegir un enfoque y entender sus implicaciones.',
+      en: 'NoumorDevs connects software architecture, spec-driven development and AI system design. Each topic links concepts to examples and decisions, helping readers choose an approach and understand its trade-offs.',
+    },
+    highlights: [
+      {
+        es: 'Buscador por áreas y temas con enlaces directos a las fichas del atlas.',
+        en: 'Search by area and topic, with direct links to atlas entries.',
+      },
+      {
+        es: 'Casos prácticos sobre revisión de cambios asistidos por IA y evolución de un buscador interno a RAG con citas.',
+        en: 'Case studies on AI-assisted code review and evolving internal search into RAG with citations.',
+      },
+      {
+        es: 'La web, el índice Markdown y el servidor MCP comparten un catálogo de contenido versionado.',
+        en: 'The site, Markdown index and MCP server share a versioned content catalog.',
+      },
+    ],
+    sourcePrivate: true,
+    technologies: ['Angular', 'TypeScript', 'Tailwind CSS', 'Markdown', 'MCP'],
+    category: 'learning',
+    links: { demo: 'https://noumordevs.alexvinola.com/' },
+    featured: true,
+    year: '2026',
+  },
 ];
 
 export const featuredProjects = projects.filter((project) => project.featured);
