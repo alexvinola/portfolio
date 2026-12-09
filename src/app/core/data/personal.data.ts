@@ -7,6 +7,7 @@ export interface PersonalStat {
 
 const givenName = 'Alejandro';
 const familyName = 'Viñola';
+const role = 'Senior Software Engineer';
 
 export const personal = {
   siteUrl: 'https://alexvinola.com/',
@@ -14,7 +15,7 @@ export const personal = {
   givenName,
   familyName,
   shortName: 'Alex Viñola',
-  role: 'Senior Software Engineer',
+  role,
   profile: {
     es: 'Trabajo en GenAI, arquitectura de software y desarrollo full stack con Java, .NET y Angular.',
     en: 'I work on GenAI, software architecture and full-stack development with Java, .NET and Angular.',
@@ -42,7 +43,7 @@ export const personal = {
     { num: '∞',   label: { es: 'aprendiendo',   en: 'learning' } },
   ] as PersonalStat[],
   typedRoles: [
-    'Senior Software Engineer',
+    role,
     'GenAI Engineer',
     'AI Agents Builder',
     'Full Stack Developer',

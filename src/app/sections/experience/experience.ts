@@ -1,20 +1,22 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { experience } from '../../core/data/experience.data';
 import { personal } from '../../core/data/personal.data';
+import { RevealDirective } from '../../core/directives/reveal.directive';
 import { LocalizedPipe } from '../../core/pipes/localized.pipe';
 import { TranslatePipe } from '../../core/pipes/translate.pipe';
 
 @Component({
   selector: 'section[appExperience]',
-  imports: [LocalizedPipe, TranslatePipe],
+  imports: [NgTemplateOutlet, LocalizedPipe, TranslatePipe, RevealDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="ledger-heading">
+    <div appReveal class="ledger-heading">
       <h2 id="experience-title">{{ 'experience.title' | t }}</h2>
       <a class="text-link" [href]="linkedin">LinkedIn <span aria-hidden="true">↗</span></a>
     </div>
-    @for (item of items; track item.id) {
-      <article class="ledger-entry experience-entry" [id]="item.id">
+    <ng-template #entry let-item>
+      <article appReveal class="ledger-entry experience-entry" [id]="item.id">
         <p class="entry-meta meta-label">
           <span>{{ item.period | loc }}</span>
           @if (item.current) {
@@ -40,10 +42,22 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
           </details>
         </div>
       </article>
+    </ng-template>
+    @for (item of recentItems; track item.id) {
+      <ng-container *ngTemplateOutlet="entry; context: { $implicit: item }" />
+    }
+    @if (earlierItems.length) {
+      <details appReveal class="supplement earlier-experience">
+        <summary>{{ 'experience.earlier' | t }}</summary>
+        @for (item of earlierItems; track item.id) {
+          <ng-container *ngTemplateOutlet="entry; context: { $implicit: item }" />
+        }
+      </details>
     }
   `,
 })
 export class Experience {
-  protected readonly items = experience;
+  protected readonly recentItems = experience.slice(0, 3);
+  protected readonly earlierItems = experience.slice(3);
   protected readonly linkedin = personal.social.linkedin;
 }

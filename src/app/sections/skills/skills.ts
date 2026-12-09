@@ -1,14 +1,15 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { conceptualSkills, skills } from '../../core/data/skills.data';
 import { LocalizedPipe } from '../../core/pipes/localized.pipe';
+import { RevealDirective } from '../../core/directives/reveal.directive';
 import { TranslatePipe } from '../../core/pipes/translate.pipe';
 
 @Component({
   selector: 'app-skills',
-  imports: [LocalizedPipe, TranslatePipe],
+  imports: [LocalizedPipe, TranslatePipe, RevealDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <details class="supplement" id="skills">
+    <details appReveal class="supplement" id="skills">
       <summary>{{ 'projects.detail.stack' | t }}</summary>
       <dl class="supplement-body">
         @for (group of groups; track group.title) {

@@ -14,8 +14,8 @@ const profile = `${personal.role} · ${text(personal.location)}. ${text(personal
 
 const mainLinks = [
   link('CV (PDF)', personal.cvFile),
-  link(labels['nav.projects'], '#projects'),
   link(labels['nav.experience'], '#experience'),
+  link(labels['nav.projects'], '#projects'),
   link(labels['nav.contact'], '#contact'),
 ];
 
@@ -50,13 +50,13 @@ const markdown = [
   '',
   mainLinks.join(' · '),
   '',
-  `## ${labels['nav.projects']}`,
-  '',
-  ...projectLines,
-  '',
   `## ${labels['experience.title']}`,
   '',
   ...experienceLines,
+  '',
+  `## ${labels['nav.projects']}`,
+  '',
+  ...projectLines,
   '',
   `## ${labels['nav.contact']}`,
   '',

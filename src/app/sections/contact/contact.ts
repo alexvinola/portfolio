@@ -1,13 +1,14 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { personal } from '../../core/data/personal.data';
+import { RevealDirective } from '../../core/directives/reveal.directive';
 import { TranslatePipe } from '../../core/pipes/translate.pipe';
 
 @Component({
   selector: 'app-contact',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, RevealDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="contact-panel" id="contact" aria-labelledby="contact-title">
+    <section appReveal class="contact-panel" id="contact" aria-labelledby="contact-title">
       <div>
         <h2 id="contact-title">{{ 'nav.contact' | t }}</h2>
         <a class="contact-email" [href]="'mailto:' + profile.email">{{ profile.email }}</a>

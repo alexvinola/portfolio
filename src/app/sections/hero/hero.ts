@@ -2,10 +2,11 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { personal } from '../../core/data/personal.data';
 import { LocalizedPipe } from '../../core/pipes/localized.pipe';
 import { TranslatePipe } from '../../core/pipes/translate.pipe';
+import { TypedText } from '../../shared/ui/typed-text/typed-text';
 
 @Component({
   selector: 'app-hero',
-  imports: [LocalizedPipe, TranslatePipe],
+  imports: [LocalizedPipe, TranslatePipe, TypedText],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section id="hero" class="masthead" aria-labelledby="profile-name">
@@ -13,7 +14,7 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
       <h1 id="profile-name">
         {{ profile.givenName }} <span>{{ profile.familyName }}</span>
       </h1>
-      <p class="profile-role">{{ profile.role }}</p>
+      <p class="profile-role"><app-typed-text [words]="profile.typedRoles" /></p>
       <p class="profile-summary">{{ profile.profile | loc }}</p>
       <div class="hero-actions flex flex-wrap items-center">
         <a class="hero-action primary-action" href="#contact">

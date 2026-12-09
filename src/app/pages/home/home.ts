@@ -33,13 +33,13 @@ import { Skills } from '../../sections/skills/skills';
     <app-header />
     <main id="main" class="page-width" tabindex="-1">
       <app-hero />
-      <section appProjects class="ledger" id="projects" aria-labelledby="projects-title"></section>
       <section
         appExperience
         class="ledger"
         id="experience"
         aria-labelledby="experience-title"
       ></section>
+      <section appProjects class="ledger" id="projects" aria-labelledby="projects-title"></section>
       <div class="supplementary">
         <app-about />
         <app-focus />

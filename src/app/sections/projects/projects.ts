@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
 import { personal } from '../../core/data/personal.data';
 import { aiWorkflows, featuredProjects } from '../../core/data/projects.data';
+import { RevealDirective } from '../../core/directives/reveal.directive';
 import { ProjectItem } from '../../core/models/project.model';
 import { LocalizedPipe } from '../../core/pipes/localized.pipe';
 import { TranslatePipe } from '../../core/pipes/translate.pipe';
@@ -8,15 +9,15 @@ import { ProjectDetail } from '../../shared/ui/project-detail/project-detail';
 
 @Component({
   selector: 'section[appProjects]',
-  imports: [LocalizedPipe, TranslatePipe, ProjectDetail],
+  imports: [LocalizedPipe, TranslatePipe, ProjectDetail, RevealDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="ledger-heading">
+    <div appReveal class="ledger-heading">
       <h2 id="projects-title">{{ 'nav.projects' | t }}</h2>
       <a class="text-link" [href]="github">GitHub <span aria-hidden="true">↗</span></a>
     </div>
     @for (project of items; track project.id) {
-      <article class="ledger-entry project-entry" [id]="project.id">
+      <article appReveal class="ledger-entry project-entry" [id]="project.id">
         <div>
           <h3>{{ project.name }}</h3>
           <p class="entry-meta meta-label">
@@ -90,7 +91,7 @@ import { ProjectDetail } from '../../shared/ui/project-detail/project-detail';
         </div>
       </article>
     }
-    <details class="supplement more-projects">
+    <details appReveal class="supplement more-projects">
       <summary>{{ 'projects.more' | t }}</summary>
       <p class="supplement-body">
         <a class="text-link" [href]="aiWorkflows.url"

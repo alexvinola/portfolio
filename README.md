@@ -31,7 +31,7 @@ Decidí rehacer este portfolio como oportunidad para:
 
 ### Decisiones técnicas destacables
 
-- **Portada editorial** con un listado de proyectos y, debajo, una cronología profesional.
+- **Portada editorial** con los tres puestos más recientes, un desplegable para la trayectoria anterior y un listado de proyectos propio.
 - **Tema claro y oscuro** con preferencia persistida en `localStorage`.
 - **Space Grotesk y JetBrains Mono**, las tipografías del portfolio original.
 
