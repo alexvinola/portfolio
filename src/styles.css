@@ -471,16 +471,18 @@ a.text-link,
   }
 
   @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
-    :where(.ledger-heading h2, .ledger-entry h3, .contact-panel h2) {
+    :where(
+      :is(.ledger-heading, .ledger-entry, .supplement, .contact-panel):not(:focus-within, :target)
+    ) {
       animation: section-enter 1ms ease-out both;
       animation-timeline: view();
-      animation-range: entry 0% entry 100%;
+      animation-range: entry 0% entry 45%;
     }
 
     @keyframes section-enter {
       from {
-        opacity: 0.8;
-        translate: 0 0.375rem;
+        opacity: 0.4;
+        translate: 0 0.75rem;
       }
 
       to {
