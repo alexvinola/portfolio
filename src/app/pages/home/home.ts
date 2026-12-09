@@ -1,8 +1,5 @@
 import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
-import { experience } from '../../core/data/experience.data';
 import { personal } from '../../core/data/personal.data';
-import { aiWorkflows, featuredProjects } from '../../core/data/projects.data';
-import { LocalizedPipe } from '../../core/pipes/localized.pipe';
 import { TranslatePipe } from '../../core/pipes/translate.pipe';
 import { I18nService } from '../../core/services/i18n.service';
 import { SeoService } from '../../core/services/seo.service';
@@ -28,7 +25,6 @@ import { Skills } from '../../sections/skills/skills';
     Focus,
     Skills,
     Contact,
-    LocalizedPipe,
     TranslatePipe,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -37,30 +33,14 @@ import { Skills } from '../../sections/skills/skills';
     <app-header />
     <main id="main" class="page-width" tabindex="-1">
       <app-hero />
-      <div class="ledger" [style.--ledger-rows]="ledgerRows">
-        <section
-          appExperience
-          class="ledger-column"
-          id="experience"
-          aria-labelledby="experience-title"
-        ></section>
-        <section
-          appProjects
-          class="ledger-column"
-          id="projects"
-          aria-labelledby="projects-title"
-        ></section>
-      </div>
+      <section appProjects class="ledger" id="projects" aria-labelledby="projects-title"></section>
+      <section
+        appExperience
+        class="ledger"
+        id="experience"
+        aria-labelledby="experience-title"
+      ></section>
       <div class="supplementary">
-        <details class="supplement">
-          <summary>{{ 'projects.more' | t }}</summary>
-          <p class="supplement-body">
-            <a class="text-link" [href]="aiWorkflows.url"
-              >{{ aiWorkflows.name }} <span aria-hidden="true">↗</span></a
-            >
-            {{ aiWorkflows.summary | loc }}
-          </p>
-        </details>
         <app-about />
         <app-focus />
         <app-skills />
@@ -71,9 +51,6 @@ import { Skills } from '../../sections/skills/skills';
   `,
 })
 export class Home {
-  protected readonly aiWorkflows = aiWorkflows;
-  protected readonly ledgerRows = 1 + Math.max(experience.length, featuredProjects.length);
-
   constructor() {
     const seo = inject(SeoService);
     const i18n = inject(I18nService);

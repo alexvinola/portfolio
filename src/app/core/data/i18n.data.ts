@@ -49,7 +49,7 @@ export const translations: Record<Lang, Dict> = {
     'about.term.status': 'empleado',
 
     'experience.label': '02 — Experience',
-    'experience.title': 'Dónde he trabajado.',
+    'experience.title': 'Experiencia profesional',
     'experience.current': 'Puesto actual',
     'experience.cta.more': 'Mostrar más',
     'experience.cta.less': 'Mostrar menos',
@@ -134,7 +134,7 @@ export const translations: Record<Lang, Dict> = {
     'about.term.status': 'employed',
 
     'experience.label': '02 — Experience',
-    'experience.title': "Where I've worked.",
+    'experience.title': 'Professional experience',
     'experience.current': 'Current',
     'experience.cta.more': 'Show more',
     'experience.cta.less': 'Show less',

@@ -17,6 +17,7 @@ export interface ProjectDetailSection {
 export interface ProjectItem {
   id: string;
   name: string;
+  context?: Localized;
   tagline: Localized;
   description: Localized;
   summary: Localized;

@@ -14,8 +14,8 @@ const profile = `${personal.role} · ${text(personal.location)}. ${text(personal
 
 const mainLinks = [
   link('CV (PDF)', personal.cvFile),
-  link(labels['nav.experience'], '#experience'),
   link(labels['nav.projects'], '#projects'),
+  link(labels['nav.experience'], '#experience'),
   link(labels['nav.contact'], '#contact'),
 ];
 
@@ -33,8 +33,9 @@ const projectLines = featuredProjects.map((project) => {
     links.push(link(labels['projects.cta.article'], project.links.article));
   const screenshot = project.gallery?.[0];
   if (screenshot) links.push(link(labels['projects.cta.gallery'], screenshot.src));
+  const context = project.context ? ` · ${text(project.context)}` : '';
   return [
-    `- ${link(project.name, `#${project.id}`)} · *${text(project.tagline)}*\n  ${text(project.summary)} ${text(project.contribution)}`,
+    `- ${link(project.name, `#${project.id}`)}${context} · *${text(project.tagline)}*\n  ${text(project.summary)} ${text(project.contribution)}`,
     project.status ? text(project.status) + '.' : '',
     links.join(' · '),
   ]
@@ -49,13 +50,13 @@ const markdown = [
   '',
   mainLinks.join(' · '),
   '',
-  `## ${labels['nav.experience']}`,
-  '',
-  ...experienceLines,
-  '',
   `## ${labels['nav.projects']}`,
   '',
   ...projectLines,
+  '',
+  `## ${labels['experience.title']}`,
+  '',
+  ...experienceLines,
   '',
   `## ${labels['nav.contact']}`,
   '',

@@ -5,6 +5,7 @@ export const projects: ProjectItem[] = [
   {
     id: 'pulsar',
     name: 'PULSAR',
+    context: { es: 'Hackathon en equipo', en: 'Hackathon team project' },
     tagline: {
       es: 'Primer premio · NASA Space Apps Challenge de Zaragoza',
       en: 'First prize · NASA Space Apps Challenge in Zaragoza',
@@ -42,6 +43,7 @@ export const projects: ProjectItem[] = [
   {
     id: 'harmonia',
     name: 'Harmonia',
+    context: { es: 'Proyecto personal', en: 'Personal project' },
     tagline: {
       es: 'Soporte e ingeniería, conectados.',
       en: 'Support and engineering, connected.',
