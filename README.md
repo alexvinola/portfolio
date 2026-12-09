@@ -1,121 +1,106 @@
-# Portfolio Personal — Alejandro Viñola
-  
-## 🌐 Sobre este proyecto
+# Alejandro Viñola Robles
 
-Este portfolio personal es una vitrina digital que reúne mi experiencia profesional, mis tecnologías y los proyectos en los que voy trabajando. Está construido para mostrar de forma moderna, accesible y profesional quién soy como Full Stack Developer, con un foco creciente en **IA aplicada al desarrollo software**.
+Senior Software Engineer — AI Engineering & Architecture · Zaragoza, Aragón, Spain.
 
-Es la **segunda iteración** del portfolio: la versión anterior estaba en Next.js + React; esta la migré a Angular para alinearlo con mi stack del día a día y para aprovechar las novedades modernas del framework (signals, control flow nuevo, SSR/prerender estático).
+I'm a software engineer with 3+ years of experience designing and building distributed systems, backend services and full-stack applications with Java (Spring Boot), C# (.NET), Python and Angular (TypeScript). I work on software architecture, REST APIs, system integrations and real-time data platforms.
 
-## 🎯 Motivación
+In GenAI, I design and build agentic systems with tool calling and the Model Context Protocol (MCP), and I define evaluation frameworks, metrics and baselines to assess agent behavior, using MLflow for tracing and experimentation.
 
-Decidí rehacer este portfolio como oportunidad para:
+My interests lie at the intersection of software architecture, distributed systems and applied artificial intelligence.
 
-- Migrar de **Next.js / React** a **Angular 21** y empujar el framework a sus capacidades modernas.
-- Trabajar con un **modelo de contenido tipado** (todo el contenido vive en `core/data/`) y un sistema **i18n** propio basado en signals — sin depender de librerías pesadas.
-- Practicar **arquitectura limpia y código mantenible**: componentes pequeños, separación clara entre data, modelos, servicios, layout y secciones.
-- Disponer de un espacio profesional propio que pueda escalar y evolucionar conmigo.
+[CV (PDF)](https://alexvinola.com/cv-alejandro-vinola.pdf) · [Experience](https://alexvinola.com/#experience) · [Projects](https://alexvinola.com/#projects) · [Contact](https://alexvinola.com/#contact)
 
-## 🛠️ Tecnologías utilizadas
+## Quick facts
 
-| Herramienta | Versión | Descripción |
-|---|---|---|
-| **Angular** | 21.2 | Framework con SSR/prerender, standalone components, signals y nuevo control flow (`@if`, `@for`). |
-| **TypeScript** | 5.9 | Tipado estático en todo el proyecto: data, modelos, pipes, servicios. |
-| **Tailwind CSS** | 4.1 | Framework utility-first sobre PostCSS, con tokens propios en `@theme` (OKLCH). |
-| **Angular SSR** | 21.2 | Pre-render estático de la página para SEO, social sharing y first paint rápido. |
-| **Express** | 5.1 | Servidor Node opcional para renderizado SSR dinámico. |
-| **Vitest** | 4.0 | Test runner moderno integrado con Angular CLI. |
-| **Cloudflare Web Analytics** | — | Métricas privacy-first sin cookies ni banners de consentimiento. |
-| **GitHub + Cloudflare Pages** | — | CI/CD automatizado, hosting estático y deploys de preview por rama. |
-| **AWS**                | -            | Despliegue, hosting y manejo de variables de entorno seguro.               |
+- **Current role:** Senior Software Engineer — AI Engineering & Architecture at hiberus (since July 2026)
+- **Professional experience:** 3+ years (since March 2023)
+- **Location:** Zaragoza, Spain (Europe/Madrid)
+- **Languages:** Spanish — Native · English — B2 (CEFR), professional working proficiency
+- **Education:** Advanced Vocational Diploma in Multiplatform Application Development (CPIFP Los Enlaces), Honorable Mention for the final project
 
-### Decisiones técnicas destacables
+## Professional experience
 
-- **Portada editorial** con los tres puestos más recientes, un desplegable para la trayectoria anterior y un listado de proyectos propio.
-- **Tema claro y oscuro** con preferencia persistida en `localStorage`.
-- **Space Grotesk y JetBrains Mono**, las tipografías del portfolio original.
+### [Senior Software Engineer — AI Engineering & Architecture](https://alexvinola.com/#hiberus-genai) · hiberus · Zaragoza, Spain · Jul 2026 — Present
 
-## 📈 Aprendizajes y mejoras clave
+- Design and implement digital products with Java, Spring Boot, Angular and Python, contributing to software architecture, technical design and engineering decisions.
+- Work with Ferrovial's Digital Hub on product specifications, architectural decisions and software delivery through AI-native engineering practices.
+- Design and build agentic AI systems using tool calling, MCP and agent orchestration.
+- Define evaluation frameworks, metrics and baselines to assess agent behavior across versions, using MLflow for tracing and experimentation.
+- Contribute to internal AI engineering initiatives at hiberus: evaluating coding agents, context management and their integration into the software development lifecycle (SDLC).
+- Clients: Ferrovial, Cruz Roja.
+- Technologies: Python, Java, Spring Boot, Angular, GenAI, LLM agents, MCP, MLflow, Hexagonal Architecture, Claude, GitHub Copilot, Kubernetes, GIS, Scrum.
 
-- ✅ **Angular moderno con signals** para el idioma y el tema.
-- ✅ **Modelo de contenido tipado y traducible**: cada campo es `string | { es; en }` y se resuelve en runtime con un único pipe `| loc`. Detección automática del idioma del navegador con fallback a inglés.
-- ✅ **SEO y accesibilidad**:
-  - Metadatos `og:` y `twitter:`, `canonical`, `lang` sincronizado con el idioma activo.
-  - Estructura semántica (`<header>`, `<main>`, `<section>`, `<article>`, `<nav>`).
-  - Enlace de salto al contenido y navegación con teclado.
-- ✅ **Optimización del rendimiento**:
-  - Pre-render estático de la ruta principal → first paint instantáneo.
-  - Todos los logos de tecnologías son SVGs locales, evitando timeouts y cambios de CDNs externos. Los de Simple Icons viven en `public/logos/simple-icons/`, con su versión y licencia documentadas.
-  - Bundle inicial ~85 kB transferidos.
-- ✅ **Código modular y escalable**: separación clara `core/` (data, modelos, servicios, pipes), `shared/ui/`, `layout/`, `sections/`, `pages/`.
-- ✅ **Despliegue profesional con Cloudflare**:
-  - CI/CD automatizado desde GitHub.
-  - Deploys de preview por rama.
-  - CDN global y hosting estático.
-  - Web Analytics integradas y privacy-first.
+### [Full Stack Software Engineer — Sportium](https://alexvinola.com/#sportium) · hiberus · Zaragoza, Spain · Jan 2025 — Jul 2026
 
-## 🚀 Cómo ejecutarlo en local
+- Built .NET microservices that distributed live sports data to Sportium's sites, using SignalR and WebSockets to push updates and layered caching to keep response times low.
+- Developed Angular features and delivered changes through CI/CD.
+- Provided third-line (L3) support for the platform in production.
+- Technologies: .NET, C#, Angular, TypeScript, SignalR, WebSockets, microservices, distributed caching, Cloudflare, CI/CD, Scrum.
 
-```bash
-# Instalar dependencias
-npm install
+### [Full Stack / Mobile Engineer](https://alexvinola.com/#integra-full-stack) · Integra Tecnología · Zaragoza, Spain · Jul 2023 — Dec 2024
 
-# Servidor de desarrollo (http://localhost:4200)
-npm start
+- Built mobile apps with .NET MAUI and web apps with .NET MVC and Angular on .NET 7 backends, published to the App Store and Play Store.
+- Implemented Azure Functions services, REST API integrations with external systems and real-time communication with SignalR.
+- Took part in code reviews and quality practices, and worked directly with clients.
+- Technologies: .NET MAUI, .NET MVC, Angular, Azure Functions, SignalR, React Native, jQuery.
 
-# Build de producción + pre-render
-npm run build
+### [Software Development Intern](https://alexvinola.com/#integra-practicas) · Integra Tecnología · Zaragoza, Spain · Mar 2023 — Jun 2023
 
-# Vista previa del resultado estático (http://localhost:4210)
-python3 -m http.server 4210 --bind 127.0.0.1 --directory dist/portfolio_ng/browser
-```
+- Built an enterprise activity-management web app with Angular, PrimeNG and .NET: file import/export, SMTP email and token-based authentication.
+- Technologies: Angular, PrimeNG, Bootstrap, .NET, JWT.
 
-El build genera `index.md` y `llms.txt` desde los datos de `src/app/core/data/` en
-el idioma por defecto. Los dos archivos salen en `dist/portfolio_ng/browser/`
-junto al HTML prerenderizado. `npm start` también los genera al arrancar.
+## Technical skills
 
-## Proyectos y galerías
+- **Backend & architecture:** Java, Spring Boot, Spring Modulith, C#, .NET, Python, FastAPI, Go, microservices, REST APIs, OpenAPI, Hexagonal Architecture, Clean Architecture, SOLID.
+- **AI engineering:** agent orchestration, agent evaluation, LLM-as-a-judge, tool calling, Model Context Protocol (MCP), MLflow, RAG, embeddings, Hugging Face Transformers.
+- **Frontend & real-time systems:** Angular, TypeScript, Tailwind CSS, Next.js, SignalR, WebSockets.
+- **Data & infrastructure:** PostgreSQL, RabbitMQ, distributed caching, Docker, Kubernetes, Azure, Azure Functions, AWS, Cloudflare.
+- **Engineering practices:** Spec-Driven Development (SDD), AI-assisted development, CI/CD, automated testing, code reviews, Agile/Scrum.
 
-Los proyectos se editan en `src/app/core/data/projects.data.ts`. Los marcados como
-`featured` aparecen en el mismo orden en la portada y en Markdown. `summary` y
-`contribution` resumen el problema y la aportación. `description`, `highlights`
-y `details` forman el contenido ampliado del diálogo.
-Los textos admiten `{ es: '…', en: '…' }`.
+## Projects
 
-Para añadir capturas a **cualquier proyecto**:
+### [PULSAR](https://alexvinola.com/#pulsar) · Hackathon team project · First prize, NASA Space Apps Challenge 2026 (Zaragoza) · Global nominee
 
-1. Guarda las imágenes en `public/projects/<proyecto>/` (por ejemplo,
-   `public/projects/harmonia/helpdesk.webp`).
-2. Añade a su objeto una propiedad `gallery` con las imágenes en el orden deseado:
+- A prototype that lets astronauts check their fatigue levels offline, combining computer vision from a laptop camera, a reaction-time test and a local AI agent.
+- On a three-person team, I worked on fatigue detection, the reaction-time test and the local Gemma agent. Selected for the international round.
+- Technologies: Python, FastAPI, Next.js, MediaPipe, Gemma.
+- Links: [Code](https://github.com/alexvinola/nasa-hackathon) · [Demo](https://pulsar-challenge.duckdns.org/) · [Article](https://es.linkedin.com/posts/nasa-space-apps-zaragoza_hackathon-zaragoza-spaceapps-activity-7530525580472127488-CdAy)
 
-```typescript
-gallery: [
-  {
-    src: '/projects/harmonia/helpdesk.webp',
-    alt: {
-      es: 'Listado de peticiones de soporte en Harmonia',
-      en: 'Support request list in Harmonia',
-    },
-    caption: { es: 'Helpdesk: prioridad y asignación.', en: 'Helpdesk: priority and assignment.' },
-  },
-],
-```
+### [Harmonia](https://alexvinola.com/#harmonia) · Personal project · Support and engineering, connected
 
-La URL empieza en `/projects/`, sin `public`. Usa capturas reales y rutas únicas;
-`alt` es obligatorio y `caption` opcional. Se recomienda WebP para reducir el peso.
-La galería permite navegar con miniaturas, botones y flechas del teclado cuando
-el foco está en ella, y abrir la captura a tamaño completo. Con una sola imagen
-se ocultan los controles; si `gallery` está vacío o no existe, no se muestra el bloque.
-Harmonia incluye 15 capturas en `public/projects/harmonia/`. Su orden, textos
-alternativos y pies en español e inglés se editan en
-`src/app/core/data/harmonia.gallery.ts`, enlazado desde `projects.data.ts`.
+- A multi-tenant helpdesk and incident management platform that links customer requests to engineering incidents, with configurable workflows built in a visual editor.
+- I built the platform in Java, Spring Boot and Angular. I'm integrating Kadmos, an incident-investigation AI agent with evals and MLflow tracing.
+- Status: platform functional; AI agent integration in progress.
+- Technologies: Java, Spring Boot, Spring Modulith, Angular, PostgreSQL, OpenAPI, Docker.
+- Links: [Screenshot](https://alexvinola.com/projects/harmonia/dashboard_helpdesk.png)
 
-`sourcePrivate: true` muestra «Código privado» y oculta el enlace al repositorio.
-Los enlaces `github`, `demo` y `article` son opcionales. `authorship` y `status`
-permiten indicar la autoría y el estado real de cada proyecto.
+### [Stemma CLI](https://alexvinola.com/#stemma-cli) · Open source · One context. Every coding agent.
 
-## 📫 ¡Gracias por visitar mi portfolio!
+- A deterministic, local compiler written in Go that turns one set of repository instructions into native files for coding agents: Claude Code, GitHub Copilot, Codex and Kiro. Generated artifacts are verified in CI.
+- Technologies: Go, CLI, compilers, AI coding agents, CI/CD.
+- Links: [Code](https://github.com/alexvinola/stemma-cli) · [Demo](https://stemmacli.alexvinola.com/)
 
-Si tienes cualquier pregunta, idea o colaboración en mente, escríbeme directamente a **hello@alexvinola.com** o desde el formulario de contacto del sitio.
+### [AI Playground](https://alexvinola.com/#ai-playground) · Quick experiments with generative models
 
-— [alexvinola.com](https://alexvinola.com)
+- A sandbox of Python notebooks for testing generative-model ideas (RAG, embeddings, evaluation, fine-tuning) before turning them into repeatable workflows.
+- Technologies: Python, Jupyter, LLMs, embeddings, RAG, Hugging Face Transformers, fine-tuning.
+- Links: [Code](https://github.com/alexvinola/AI_Playground)
+
+### [Portfolio](https://alexvinola.com/#portfolio) · Personal site in Angular + Tailwind
+
+- A bilingual profile whose experience and projects are available in the initial HTML. I migrated the site from Next.js to Angular and Tailwind, with prerendering and a Markdown profile generated from the same data.
+- Technologies: Angular, TypeScript, Tailwind CSS, SSR, AWS.
+- Links: [Code](https://github.com/alexvinola/portfolio) · [Demo](https://alexvinola.com/)
+
+## Education
+
+- **Advanced Vocational Diploma in Multiplatform Application Development** (Técnico Superior en Desarrollo de Aplicaciones Multiplataforma, DAM) · CPIFP Los Enlaces, Zaragoza · Honorable Mention for the final project.
+
+## Languages
+
+- Spanish — Native
+- English — B2 (CEFR), professional working proficiency
+
+## Contact
+
+[hello@alexvinola.com](mailto:hello@alexvinola.com) · [LinkedIn](https://www.linkedin.com/in/alejandrovinola/) · [GitHub](https://github.com/alexvinola) · [Hugging Face](https://huggingface.co/alexvinola)
