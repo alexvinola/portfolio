@@ -1,37 +1,23 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { TranslatePipe } from '../../core/pipes/translate.pipe';
 import { personal } from '../../core/data/personal.data';
+import { TranslatePipe } from '../../core/pipes/translate.pipe';
 
 @Component({
   selector: 'app-footer',
-  standalone: true,
   imports: [TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: [`
-    footer {
-      padding: 2rem clamp(1.5rem, 5vw, 4rem);
-      border-top: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 1rem;
-      margin-top: 2rem;
-    }
-    .footer-text {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      color: var(--text3);
-      letter-spacing: 0.08em;
-    }
-    .footer-text.accent { color: var(--text2); }
-    .footer-text.accent::before { content: '◇'; color: var(--accent); margin-right: 0.4rem; }
-  `],
   template: `
-    <footer>
-      <span class="footer-text">© {{ year }} {{ name }}</span>
-      <span class="footer-text accent">{{ 'footer.location' | t }}</span>
+    <footer class="page-width footer-layout meta-label">
+      <span>© {{ year }} {{ name }}</span>
+      <div class="flex flex-wrap gap-x-4 gap-y-2">
+        <a id="portfolio" class="text-link" [href]="siteSourceUrl">{{ 'footer.source' | t }}</a>
+        <a class="text-link" href="/llms.txt">llms.txt</a>
+      </div>
     </footer>
   `,
 })
 export class Footer {
-  protected name = personal.name;
-  protected year = new Date().getFullYear();
+  protected readonly name = personal.name;
+  protected readonly siteSourceUrl = personal.siteSourceUrl;
+  protected readonly year = new Date().getFullYear();
 }

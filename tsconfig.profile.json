@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": ".generated/profile-build",
+    "module": "Node16",
+    "types": ["node"]
+  },
+  "files": ["scripts/build-profile.ts"],
+  "references": []
+}

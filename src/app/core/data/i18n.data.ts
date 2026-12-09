@@ -7,7 +7,20 @@ type Dict = Record<string, string>;
 
 export const translations: Record<Lang, Dict> = {
   es: {
-    'nav.about': 'Sobre mí',
+    'skip.content': 'Saltar al contenido',
+    'nav.main': 'Navegación principal',
+    'nav.language': 'Idioma del sitio',
+    'nav.theme': 'Tema oscuro',
+    'profile.markdown': 'Perfil en Markdown',
+    'experience.cta.details': 'Detalles del puesto',
+    'experience.earlier': 'Puestos anteriores',
+    'projects.cta.gallery': 'Captura',
+    'projects.more': 'Más proyectos',
+    'projects.category.ai': 'IA',
+    'projects.category.web': 'Web',
+    'projects.category.mobile': 'Móvil',
+    'projects.category.tooling': 'Herramientas',
+    'projects.category.learning': 'Aprendizaje',
     'nav.experience': 'Experiencia',
     'nav.projects': 'Proyectos',
     'nav.skills': 'Skills',
@@ -22,22 +35,13 @@ export const translations: Record<Lang, Dict> = {
     'hero.desc.html':
       'Centrado en <strong>GenAI</strong> y desarrollo full stack con <strong>Java, .NET y Angular</strong>. Diseño agentes de IA (tool calling, MCP, evals) y construyo sistemas con microservicios y Clean Architecture.',
 
-    'about.label': '01 — About',
-    'about.title.line1': 'Construyo sistemas,',
-    'about.title.line2': 'no solo código.',
-    'about.p1':
-      'Senior Software Engineer con base full stack en Java, .NET y Angular. Trabajo con microservicios, Clean Architecture, arquitectura hexagonal y principios SOLID. He construido APIs REST, integraciones con sistemas externos y plataformas de datos en tiempo real.',
-    'about.p2':
-      'Hoy me centro en GenAI: diseño agentes de IA con tool calling y MCP, defino evals y métricas para medirlos e impulso el desarrollo asistido por IA en la empresa. También exploro Go y stacks modernos para no quedarme nunca quieto.',
-    'about.lang.es': 'Español — Nativo',
-    'about.lang.en': 'Inglés — B2 Avanzado',
-
-    // 'about.term.status': 'empleado &amp; <strong>abierto a proyectos interesantes</strong>',
-    'about.term.status': 'empleado',
+    'profile.language.es': 'Español — Nativo',
+    'profile.language.en': 'Inglés — B2 Avanzado',
+    'profile.language.en.detail': 'Inglés — B2 (MCER), competencia profesional',
 
     'experience.label': '02 — Experience',
-    'experience.title': 'Dónde he trabajado.',
-    'experience.current': 'Current',
+    'experience.title': 'Experiencia profesional',
+    'experience.current': 'Puesto actual',
     'experience.cta.more': 'Mostrar más',
     'experience.cta.less': 'Mostrar menos',
     'experience.cta.linkedin': 'Más en LinkedIn',
@@ -52,7 +56,7 @@ export const translations: Record<Lang, Dict> = {
     'projects.subtitle':
       'Trabajo profesional, exploración técnica y experimentos con IA. Hay más en GitHub.',
     'projects.cta.demo': 'Demo',
-    'projects.cta.code': 'Code',
+    'projects.cta.code': 'Código',
     'projects.cta.all': 'Más en GitHub',
     'projects.cta.details': 'Ver proyecto',
     'projects.cta.article': 'Artículo',
@@ -77,9 +81,23 @@ export const translations: Record<Lang, Dict> = {
     'contact.title.line2': 'algo juntos.',
 
     'footer.location': 'Zaragoza, España',
+    'footer.source': 'Código de esta web',
   },
   en: {
-    'nav.about': 'About',
+    'skip.content': 'Skip to content',
+    'nav.main': 'Main navigation',
+    'nav.language': 'Site language',
+    'nav.theme': 'Dark theme',
+    'profile.markdown': 'Profile in Markdown',
+    'experience.cta.details': 'Role details',
+    'experience.earlier': 'Earlier roles',
+    'projects.cta.gallery': 'Screenshot',
+    'projects.more': 'More projects',
+    'projects.category.ai': 'AI',
+    'projects.category.web': 'Web',
+    'projects.category.mobile': 'Mobile',
+    'projects.category.tooling': 'Tooling',
+    'projects.category.learning': 'Learning',
     'nav.experience': 'Experience',
     'nav.projects': 'Projects',
     'nav.skills': 'Skills',
@@ -94,21 +112,12 @@ export const translations: Record<Lang, Dict> = {
     'hero.desc.html':
       'Focused on <strong>GenAI</strong> and full stack development with <strong>Java, .NET and Angular</strong>. I design AI agents (tool calling, MCP, evals) and build systems with microservices and Clean Architecture.',
 
-    'about.label': '01 — About',
-    'about.title.line1': 'Crafting systems,',
-    'about.title.line2': 'not just code.',
-    'about.p1':
-      'Senior Software Engineer with a full stack background in Java, .NET and Angular. I work with microservices, Clean Architecture, hexagonal architecture and SOLID principles. I\'ve built REST APIs, external system integrations and real-time data platforms.',
-    'about.p2':
-      'Today I focus on GenAI: I design AI agents with tool calling and MCP, define evals and metrics to measure them, and drive AI-assisted development across the company. I also explore Go and modern stacks to keep growing.',
-    'about.lang.es': 'Spanish — Native',
-    'about.lang.en': 'English — B2 Advanced',
-
-    // 'about.term.status': 'employed &amp; <strong>open to interesting projects</strong>',
-    'about.term.status': 'employed',
+    'profile.language.es': 'Spanish — Native',
+    'profile.language.en': 'English — B2 Advanced',
+    'profile.language.en.detail': 'English — B2 (CEFR), professional working proficiency',
 
     'experience.label': '02 — Experience',
-    'experience.title': "Where I've worked.",
+    'experience.title': 'Professional experience',
     'experience.current': 'Current',
     'experience.cta.more': 'Show more',
     'experience.cta.less': 'Show less',
@@ -149,5 +158,6 @@ export const translations: Record<Lang, Dict> = {
     'contact.title.line2': 'something together.',
 
     'footer.location': 'Zaragoza, Spain',
+    'footer.source': 'Site source code',
   },
 };
