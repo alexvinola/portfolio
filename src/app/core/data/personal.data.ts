@@ -9,6 +9,7 @@ const givenName = 'Alejandro';
 const familyName = 'Viñola';
 const role = 'Senior Software Engineer';
 const yearsOfExperience = '3+';
+const experienceDuration = 'Nearly 4 years';
 
 export const personal = {
   siteUrl: 'https://alexvinola.com/',
@@ -30,7 +31,7 @@ export const personal = {
   longProfile: [
     {
       es: 'Diseño y construyo sistemas distribuidos, servicios backend y aplicaciones full stack con Java (Spring Boot), C# (.NET), Python y Angular (TypeScript). Trabajo en arquitectura de software, APIs REST, integraciones y plataformas de datos en tiempo real.',
-      en: `I'm a software engineer with ${yearsOfExperience} years of experience designing and building distributed systems, backend services and full-stack applications with Java (Spring Boot), C# (.NET), Python and Angular (TypeScript). I work on software architecture, REST APIs, system integrations and real-time data platforms.`,
+      en: `I'm a software engineer with ${experienceDuration.toLowerCase()} of experience designing and building distributed systems, backend services and full-stack applications with Java (Spring Boot), C# (.NET), Python and Angular (TypeScript). I work on software architecture, REST APIs, system integrations and real-time data platforms.`,
     },
     {
       es: 'En GenAI, diseño y desarrollo sistemas de agentes con tool calling y Model Context Protocol (MCP). Defino marcos de evaluación, métricas y líneas base para medir su comportamiento y uso MLflow para trazas y experimentación.',
@@ -46,9 +47,13 @@ export const personal = {
     es: 'Zaragoza, Aragón, España',
     en: 'Zaragoza, Aragón, Spain',
   } satisfies Localized,
+  relocation: {
+    label: { es: 'Abierto a reubicación', en: 'Open to relocation' },
+    regions: ['EU', 'Switzerland', 'Nordics', 'United States'],
+  },
   timeZone: 'Europe/Madrid',
   professionalExperience: {
-    years: yearsOfExperience,
+    duration: experienceDuration,
     since: { es: 'marzo de 2023', en: 'March 2023' },
   },
   education: {
