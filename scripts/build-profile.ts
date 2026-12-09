@@ -139,6 +139,7 @@ const llms = [
   '',
   `> ${personal.role} at ${hiberus.company}${currentProject} (${llmsLocation}). ${duration} of professional experience (since ${experienceStart}) building distributed systems and full-stack applications with Java/Spring Boot, C#/.NET, Python and Angular. In GenAI, designs agentic systems with tool calling and MCP, and evaluates them with MLflow.`,
   '',
+  "- Current work at Ferrovial: Designs and builds digital products for the Digital Hub, including Java/Spring Boot microservices. Owns technical design and architectural decisions, applies hexagonal architecture, and works with Angular and Python.",
   `- Location: ${llmsLocation} (${personal.timeZone}). ${relocation}.`,
   '- Languages: Spanish (native), English (B2, professional working proficiency).',
   "- Highlights: First prize at NASA Space Apps Challenge Zaragoza 2026 (PULSAR); L3 production support for Sportium's real-time sports data platform; Stemma CLI, an open-source Go tool.",
@@ -158,6 +159,5 @@ const llms = [
 ].join('\n');
 
 mkdirSync(output, { recursive: true });
-// Declare UTF-8 even when a static host omits the charset.
-writeFileSync(join(output, 'index.md'), '\uFEFF' + markdown);
-writeFileSync(join(output, 'llms.txt'), '\uFEFF' + llms);
+writeFileSync(join(output, 'index.md'), markdown, 'utf8');
+writeFileSync(join(output, 'llms.txt'), llms, 'utf8');

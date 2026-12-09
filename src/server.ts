@@ -5,9 +5,16 @@ import {
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
 import express from 'express';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
+const publicDocumentCache = 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400';
+const publicDocumentTypes = new Map([
+  ['llms.txt', 'text/plain; charset=utf-8'],
+  ['index.md', 'text/markdown; charset=utf-8'],
+  ['robots.txt', null],
+  ['sitemap.xml', null],
+]);
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
@@ -32,6 +39,13 @@ app.use(
     maxAge: '1y',
     index: false,
     redirect: false,
+    setHeaders(response, filePath) {
+      const contentType = publicDocumentTypes.get(relative(browserDistFolder, filePath));
+      if (contentType === undefined) return;
+
+      response.setHeader('Cache-Control', publicDocumentCache);
+      if (contentType !== null) response.setHeader('Content-Type', contentType);
+    },
   }),
 );
 
