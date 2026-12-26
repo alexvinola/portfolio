@@ -1,0 +1,12 @@
+{
+  "env": {
+    "production": {
+      "routes": {
+        "/llms.txt": { "to": "https://profile.alexvinola.com/llms.txt", "status": 307 },
+        "/index.md": { "to": "https://profile.alexvinola.com/index.md", "status": 307 },
+        "/robots.txt": { "to": "https://profile.alexvinola.com/robots.txt", "status": 307 },
+        "/sitemap.xml": { "to": "https://profile.alexvinola.com/sitemap.xml", "status": 307 }
+      }
+    }
+  }
+}
