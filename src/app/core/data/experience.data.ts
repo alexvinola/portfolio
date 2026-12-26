@@ -28,8 +28,8 @@ export const hiberus: EmployerExperience = {
           en: "Lead hiberus' internal AI-assisted development initiatives: Spec-Driven Development, autonomous coding agents, context engineering and integrating AI into the SDLC.",
         },
         {
-          es: 'Cogestiono la colaboración de hiberus con Anthropic (Claude) y acompaño a los ingenieros de mi departamento en el paso de un uso puntual de la IA a un desarrollo que parte de las especificaciones y se guía por la arquitectura.',
-          en: "Co-manage hiberus' partnership with Anthropic (Claude) and coach engineers in my department on moving from ad-hoc AI usage to spec-first, architecture-driven development.",
+          es: 'Acompaño a los ingenieros de mi departamento en el paso de un uso puntual de la IA a un desarrollo que parte de las especificaciones y se guía por la arquitectura.',
+          en: 'Coach engineers in my department on moving from ad-hoc AI usage to spec-first, architecture-driven development.',
         },
         {
           es: 'Diseño y desarrollo sistemas agénticos con tool calling, MCP y orquestación de agentes, con métricas de evaluación y líneas base en MLflow.',
